@@ -1,136 +1,143 @@
-<!-- 1. Animated Header Banner & Typing Line (Unified Theme: #0f1a1f / #3dd6c6 / #f0b849) -->
+<!-- 1. Animated Pixel Desk -->
 <div align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0b1117,50:0c3536,100:1b6b68&height=160&section=header&text=ADITHYARAJ&fontSize=44&fontColor=edf6f7&animation=twinkling&fontAlignY=38&desc=AI%2C%20Machine%20Learning%20%26%20Full-Stack%20Developer&descAlignY=64&descSize=16&descColor=f0b849" width="100%" alt="Adithyaraj Header" />
+  <img src="assets/hero-desk.svg" width="100%" alt="Adithyaraj Animated Pixel Desk" />
 </div>
 
-<p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&duration=4000&pause=1000&color=3DD6C6&center=true&vCenter=true&width=760&lines=Building+AI%2C+ML+%26+Full-Stack+Web+Apps;JavaScript+%7C+TypeScript+%7C+Java+%7C+Python;Solving+LeetCode+consistently+%26+shipping+projects" alt="Animated Tagline" />
-</p>
+<br />
 
----
-
-<!-- 2. Profile Box (Photo, 2-Line Bio, Location, Email, Auto-Updating Public Repo Count) -->
-<table align="center" width="100%">
-  <tr>
-    <td width="76%" valign="middle">
-      <sub><b>THE LEAD</b></sub><br />
-      <h2>Adithyaraj</h2>
-      <p>
-        Passionate about AI, Machine Learning &amp; Full-Stack Development.<br />
-        Tech Stack: JavaScript, TypeScript, CSS, Java, Python &amp; React.
-      </p>
-      <p>
-        <b>Location:</b> Kottayam, Kerala &nbsp;·&nbsp;
-        <b>Email:</b> <a href="mailto:adithyaraj1029@gmail.com">adithyaraj1029@gmail.com</a>
-      </p>
-      <p>
-        <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Fusers%2FAdhi1029&query=%24.public_repos&label=Repositories&color=3dd6c6&labelColor=0f1a1f&style=for-the-badge" alt="Public Repositories" />
-        <img src="https://komarev.com/ghpvc/?username=Adhi1029&label=Profile+Views&color=f0b849&labelColor=0f1a1f&style=for-the-badge" alt="Profile Views" />
-      </p>
-    </td>
-    <td width="24%" align="center" valign="middle">
-      <img src="https://github.com/Adhi1029.png" width="150" alt="Adithyaraj Profile Picture" />
-    </td>
-  </tr>
-</table>
-
----
-
-<!-- 3. Featured Repo: Leetcode-Problems -->
-### Featured · LeetCode Consistency
-
+<!-- 2. Profile Box -->
 <div align="center">
-  <a href="https://github.com/Adhi1029/Leetcode-Problems">
-    <img src="https://github-readme-stats.vercel.app/api/pin/?username=Adhi1029&repo=Leetcode-Problems&bg_color=0f1a1f&title_color=f0b849&icon_color=3dd6c6&text_color=edf6f7&border_color=1e333a&border_radius=12" alt="Leetcode-Problems Repository" />
+  <a href="mailto:adithyaraj1029@gmail.com">
+    <img src="assets/profile-card.svg" width="100%" alt="Adithyaraj Profile Card" />
   </a>
 </div>
 
----
+<br />
 
-<!-- 4. Projects (First 5 Ascending A-Z + Collapsible Rest — Native GitHub Accordions) -->
-### Projects (A → Z)
+<!-- 3. Featured Repository: Leetcode-Problems -->
+<div align="center">
+  <a href="https://github.com/Adhi1029/Leetcode-Problems">
+    <img src="assets/leetcode-card.svg" width="100%" alt="Leetcode-Problems Featured Repository Card" />
+  </a>
+</div>
+
+<br />
+
+<!-- 4. Projects (ALL 16 repos, A → Z) -->
+<div align="center">
+  <img src="assets/hdr-projects.svg" width="100%" alt="Projects Header" />
+</div>
 
 <details>
-  <summary><b>Adhi1029</b> · <code>Profile README</code></summary>
-  <p>Personal GitHub profile repository. · <a href="https://github.com/Adhi1029/Adhi1029">Open repo →</a></p>
+  <summary><b>Adhi1029</b> · <code>—</code></summary>
+  <p>No description provided.<br /><sub>Last updated: 20 Dec 2026 · <a href="https://github.com/Adhi1029/Adhi1029">Open repository →</a></sub></p>
 </details>
 
 <details>
   <summary><b>ai-assistant</b> · <code>JavaScript</code></summary>
-  <p>AI assistant web project. · <a href="https://github.com/Adhi1029/ai-assistant">Open repo →</a></p>
+  <p>Nexus AI is a premium, multimodal web assistant built with React. It features ultra-fast text inference via Groq, intelligent routing to Gemini for vision/screen-sharing, and stunning WebGL Strands animations that react to the assistant&#x27;s live voice. Includes a sleek glassmorphic UI, file attachments, and customizable TTS voices.<br /><sub>Last updated: 18 Aug 2026 · <a href="https://github.com/Adhi1029/ai-assistant">Open repository →</a></sub></p>
 </details>
 
 <details>
   <summary><b>ai_therapist_website</b> · <code>JavaScript</code></summary>
-  <p>Web application for an AI therapist interface. · <a href="https://github.com/Adhi1029/ai_therapist_website">Open repo →</a></p>
+  <p>No description provided.<br /><sub>Last updated: 08 Mar 2026 · <a href="https://github.com/Adhi1029/ai_therapist_website">Open repository →</a></sub></p>
 </details>
 
 <details>
   <summary><b>distributed-file-storage</b> · <code>HTML</code></summary>
-  <p>Distributed file storage project. · <a href="https://github.com/Adhi1029/distributed-file-storage">Open repo →</a></p>
+  <p>A fault-tolerant, distributed file storage system utilizing a multi-server Node.js backend behind an Nginx load balancer. It ensures high availability and zero local storage by seamlessly integrating AWS S3 for secure object storage and Amazon DynamoDB for user metadata management.<br /><sub>Last updated: 03 Aug 2026 · <a href="https://github.com/Adhi1029/distributed-file-storage">Open repository →</a></sub></p>
+</details>
+
+<details>
+  <summary><b>ecommerce</b> · <code>JavaScript</code></summary>
+  <p>No description provided.<br /><sub>Last updated: 06 Mar 2026 · <a href="https://github.com/Adhi1029/ecommerce">Open repository →</a></sub></p>
 </details>
 
 <details>
   <summary><b>fake_news_detection</b> · <code>JavaScript</code></summary>
-  <p>Fake news detection application. · <a href="https://github.com/Adhi1029/fake_news_detection">Open repo →</a></p>
+  <p>No description provided.<br /><sub>Last updated: 06 Aug 2026 · <a href="https://github.com/Adhi1029/fake_news_detection">Open repository →</a></sub></p>
 </details>
 
 <details>
-  <summary><b>Show more repositories (Page 2+) →</b></summary>
-  <br />
-
-  <details>
-    <summary><b>Leetcode-Problems</b> · <code>DSA</code></summary>
-    <p>Consistent LeetCode problem solutions and notes. · <a href="https://github.com/Adhi1029/Leetcode-Problems">Open repo →</a></p>
-  </details>
-
-  <details>
-    <summary><b>smart_reasoning_system</b> · <code>JavaScript</code></summary>
-    <p>Smart reasoning system project. · <a href="https://github.com/Adhi1029/smart_reasoning_system">Open repo →</a></p>
-  </details>
-
-  <details>
-    <summary><b>todo-calendar</b></summary>
-    <p>To-do and calendar scheduling project. · <a href="https://github.com/Adhi1029/todo-calendar">Open repo →</a></p>
-  </details>
-
-  <details>
-    <summary><b>weather-app</b> · <code>TypeScript</code></summary>
-    <p>TypeScript weather application. · <a href="https://github.com/Adhi1029/weather-app">Open repo →</a></p>
-  </details>
-
-  <!-- Add your remaining 7 repositories here in alphabetical order -->
+  <summary><b>football_site</b> · <code>TypeScript</code></summary>
+  <p>No description provided.<br /><sub>Last updated: 03 Aug 2026 · <a href="https://github.com/Adhi1029/football_site">Open repository →</a></sub></p>
 </details>
 
----
+<details>
+  <summary><b>FS_23BAI70477_Adithyaraj</b> · <code>JavaScript</code></summary>
+  <p>No description provided.<br /><sub>Last updated: 24 Apr 2026 · <a href="https://github.com/Adhi1029/FS_23BAI70477_Adithyaraj">Open repository →</a></sub></p>
+</details>
 
-<!-- 5. Live Contribution Activity Graph (Native README Alternative to 3D City) -->
-### Contribution Activity
+<details>
+  <summary><b>Leetcode-Problems</b> · <code>Java</code></summary>
+  <p>A collection of LeetCode questions to ace the coding interview!<br /><sub>Last updated: 20 Dec 2026 · <a href="https://github.com/Adhi1029/Leetcode-Problems">Open repository →</a></sub></p>
+</details>
 
+<details>
+  <summary><b>online-compiler</b> · <code>JavaScript</code></summary>
+  <p>No description provided.<br /><sub>Last updated: 15 Aug 2026 · <a href="https://github.com/Adhi1029/online-compiler">Open repository →</a></sub></p>
+</details>
+
+<details>
+  <summary><b>pc_building_website</b> · <code>JavaScript</code></summary>
+  <p>No description provided.<br /><sub>Last updated: 07 Mar 2026 · <a href="https://github.com/Adhi1029/pc_building_website">Open repository →</a></sub></p>
+</details>
+
+<details>
+  <summary><b>smart_document_insights</b> · <code>JavaScript</code></summary>
+  <p>No description provided.<br /><sub>Last updated: 06 Mar 2026 · <a href="https://github.com/Adhi1029/smart_document_insights">Open repository →</a></sub></p>
+</details>
+
+<details>
+  <summary><b>smart_reasoning_system</b> · <code>JavaScript</code></summary>
+  <p>No description provided.<br /><sub>Last updated: 07 Mar 2026 · <a href="https://github.com/Adhi1029/smart_reasoning_system">Open repository →</a></sub></p>
+</details>
+
+<details>
+  <summary><b>todo-calendar-sync</b> · <code>JavaScript</code></summary>
+  <p>No description provided.<br /><sub>Last updated: 20 Aug 2026 · <a href="https://github.com/Adhi1029/todo-calendar-sync">Open repository →</a></sub></p>
+</details>
+
+<details>
+  <summary><b>weather-app</b> · <code>TypeScript</code></summary>
+  <p>No description provided.<br /><sub>Last updated: 06 Aug 2026 · <a href="https://github.com/Adhi1029/weather-app">Open repository →</a></sub></p>
+</details>
+
+<details>
+  <summary><b>youtube_summary</b> · <code>TypeScript</code></summary>
+  <p>No description provided.<br /><sub>Last updated: 03 Aug 2026 · <a href="https://github.com/Adhi1029/youtube_summary">Open repository →</a></sub></p>
+</details>
+
+<br />
+
+<!-- 5. The City I Built This Year -->
 <div align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=Adhi1029&bg_color=0f1a1f&color=8ba3ad&line=3dd6c6&point=f0b849&area=true&area_color=1b6b68&hide_border=false&custom_title=Contribution+Activity" width="100%" alt="Contribution Activity Graph" />
+  <img src="assets/hdr-city.svg" width="100%" alt="Contribution City Header" />
+  <br />
+  <img src="assets/contribution-city.svg" width="100%" alt="The City I Built This Year — 3D Contribution Skyline" />
 </div>
 
----
+<br />
 
-<!-- 6. Languages Overview Without Username (Native README Alternative to Repo Galaxy) -->
-### Language Breakdown
-
+<!-- 6. Repo Galaxy -->
 <div align="center">
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=Adhi1029&layout=donut&langs_count=6&bg_color=0f1a1f&title_color=f0b849&text_color=edf6f7&border_color=1e333a&border_radius=12" alt="Top Languages" />
+  <img src="assets/hdr-galaxy.svg" width="100%" alt="Repo Galaxy Header" />
+  <br />
+  <img src="assets/repo-galaxy.svg" width="100%" alt="Repo Galaxy — Spiral Language Map" />
 </div>
 
----
+<br />
 
-<!-- 7. Totals Box: Contributions · Streak · Repositories -->
-### Stats & Streak
-
+<!-- 7. Stats & Streak Summary -->
 <div align="center">
-  <img height="175" src="https://github-readme-streak-stats.herokuapp.com/?user=Adhi1029&background=0f1a1f&border=1e333a&stroke=1e333a&ring=f0b849&fire=f0b849&currStreakNum=edf6f7&sideNums=3dd6c6&currStreakLabel=f0b849&sideLabels=8ba3ad&dates=8ba3ad&border_radius=12" alt="Contribution Streak & Total Contributions" />
-  <img height="175" src="https://github-readme-stats.vercel.app/api?username=Adhi1029&show_icons=true&include_all_commits=true&bg_color=0f1a1f&title_color=f0b849&icon_color=3dd6c6&text_color=edf6f7&border_color=1e333a&border_radius=12" alt="GitHub Stats" />
+  <img src="assets/hdr-stats.svg" width="100%" alt="Stats and Streak Header" />
+  <br />
+  <img src="assets/stats-summary.svg" width="100%" alt="Stats and Streak Summary" />
 </div>
 
-<!-- Animated Footer Wave -->
-<div align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0b1117,50:0c3536,100:1b6b68&height=100&section=footer" width="100%" alt="Footer Wave" />
-</div>
+<br />
+
+<!-- 8. Minimal Footer -->
+<p align="center">
+  <sub>Last refreshed 20 Dec 2026, 06:59 PM IST</sub>
+</p>

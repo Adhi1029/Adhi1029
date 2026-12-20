@@ -1,0 +1,55 @@
+name: Update Profile README
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "scripts/**"
+      - ".github/workflows/update-profile.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-profile-readme
+  cancel-in-progress: false
+
+jobs:
+  update-profile:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate profile SVGs and README
+        env:
+          GITHUB_TOKEN: ${{ secrets.GH_PAT || secrets.GITHUB_TOKEN }}
+          GITHUB_USER: ${{ github.repository_owner }}
+          USER_EMAIL: "adithyaraj1029@gmail.com"
+          FALLBACK_LOCATION: "Kottayam, Kerala"
+          FEATURED_REPO: "Leetcode-Problems"
+          INCLUDE_FORKS: "false"
+        run: python scripts/generate_profile.py
+
+      - name: Commit and push updated profile
+        run: |
+          if [ -n "$(git status --porcelain README.md assets/)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add README.md assets/
+            git commit -m "chore: refresh animated profile README [skip ci]"
+            git push
+          else
+            echo "No profile changes detected."
+          fi

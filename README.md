@@ -1,121 +1,136 @@
+<!-- 1. Animated Header Banner & Typing Line (Unified Theme: #0f1a1f / #3dd6c6 / #f0b849) -->
 <div align="center">
-
-<table width="100%">
-<tr>
-<td width="64%" valign="middle">
-<p><sub>RECRUITER SIGNAL BRIEF · adhi1029</sub></p>
-<h1>Adithyaraj</h1>
-<h2>Frontend or full-stack engineer</h2>
-<p>Hi, I’m Adithyaraj
- Passionate about AI, Machine Learning &amp; Full-Stack Development
- Tech Stack: Python | C++ | React | MATLAB
- Exploring: RAG system</p>
-<p><strong>● Building and sharing work in public</strong></p>
-<p><sub>Based in Kottayam, Kerala</sub></p>
-<p><a href="https://github.com/adhi1029">GitHub</a></p>
-</td>
-<td width="36%" valign="middle" align="center">
-<img src="https://avatars.githubusercontent.com/u/178400392?u=a5bef461920067598f14cba3b896ee97f7aec6f3&amp;v=4" width="180" alt="Adithyaraj GitHub avatar" />
-</td>
-</tr>
-</table>
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0b1117,50:0c3536,100:1b6b68&height=160&section=header&text=ADITHYARAJ&fontSize=44&fontColor=edf6f7&animation=twinkling&fontAlignY=38&desc=AI%2C%20Machine%20Learning%20%26%20Full-Stack%20Developer&descAlignY=64&descSize=16&descColor=f0b849" width="100%" alt="Adithyaraj Header" />
 </div>
 
-<h2>What teams can evaluate quickly</h2>
-
-<table width="100%">
-<tr>
-<td width="33%" valign="top"><h3>Role fit</h3><p>Frontend or full-stack engineer · JavaScript · TypeScript · CSS</p></td>
-<td width="33%" valign="top"><h3>Public proof</h3><p>16 repositories · 0 stars</p></td>
-<td width="33%" valign="top"><h3>Momentum</h3><p>1,477 contributions · 221 active days</p></td>
-</tr>
-</table>
-
-<p><sub>Hi, I’m Adithyaraj
- Passionate about AI, Machine Learning &amp; Full-Stack Development
- Tech Stack: Python | C++ | React | MATLAB
- Exploring: RAG system</sub></p>
-
-<h2>Proof at a glance</h2>
-
-<table width="100%">
-<tr>
-<td width="25%" align="center"><strong>16</strong><br /><sub>Repositories</sub></td>
-<td width="25%" align="center"><strong>0</strong><br /><sub>Stars</sub></td>
-<td width="25%" align="center"><strong>1,477</strong><br /><sub>Contributions</sub></td>
-<td width="25%" align="center"><strong>1</strong><br /><sub>Followers</sub></td>
-</tr>
-</table>
-
 <p align="center">
-<a href="https://www.gitskins.com/github-profile-readme-generator?utm_source=github_readme&amp;utm_medium=readme&amp;utm_campaign=header_image&amp;utm_content=adhi1029"><picture>
-  <source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/stats?username=adhi1029&theme=github-dark&avatar=https%3A%2F%2Favatars.githubusercontent.com%2Fu%2F178400392%3Fu%3Da5bef461920067598f14cba3b896ee97f7aec6f3%26v%3D4&v=recruiter-stats-1&mode=light" />
-  <img src="https://www.gitskins.com/api/section/stats?username=adhi1029&theme=github-dark&avatar=https%3A%2F%2Favatars.githubusercontent.com%2Fu%2F178400392%3Fu%3Da5bef461920067598f14cba3b896ee97f7aec6f3%26v%3D4&v=recruiter-stats-1&mode=dark" width="100%" alt="Adithyaraj GitHub proof metrics" />
-</picture></a>
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&duration=4000&pause=1000&color=3DD6C6&center=true&vCenter=true&width=760&lines=Building+AI%2C+ML+%26+Full-Stack+Web+Apps;JavaScript+%7C+TypeScript+%7C+Java+%7C+Python;Solving+LeetCode+consistently+%26+shipping+projects" alt="Animated Tagline" />
 </p>
 
-<h2>Selected work</h2>
+---
 
-<table width="100%">
-<tr>
-<td width="58%" valign="top">
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/projects?username=adhi1029&theme=github-dark&avatar=https%3A%2F%2Favatars.githubusercontent.com%2Fu%2F178400392%3Fu%3Da5bef461920067598f14cba3b896ee97f7aec6f3%26v%3D4&repos=adhi1029%2FAdhi1029%2Cadhi1029%2Fai-assistant%2Cadhi1029%2Fweather-app%2Cadhi1029%2Fdistributed-file-storage&v=recruiter-projects-1&mode=light" />
-  <img src="https://www.gitskins.com/api/section/projects?username=adhi1029&theme=github-dark&avatar=https%3A%2F%2Favatars.githubusercontent.com%2Fu%2F178400392%3Fu%3Da5bef461920067598f14cba3b896ee97f7aec6f3%26v%3D4&repos=adhi1029%2FAdhi1029%2Cadhi1029%2Fai-assistant%2Cadhi1029%2Fweather-app%2Cadhi1029%2Fdistributed-file-storage&v=recruiter-projects-1&mode=dark" width="100%" alt="Adithyaraj selected projects" />
-</picture>
-</td>
-<td width="42%" valign="top">
-<h3><a href="https://github.com/Adhi1029/Adhi1029">Adhi1029</a></h3>
-<p>A selected public project.</p>
-<p><sub>⭐ 0 · 🍴 0</sub></p>
-<p><a href="https://github.com/Adhi1029/Adhi1029">Read the repository →</a></p>
-</td>
-</tr>
+<!-- 2. Profile Box (Photo, 2-Line Bio, Location, Email, Auto-Updating Public Repo Count) -->
+<table align="center" width="100%">
+  <tr>
+    <td width="76%" valign="middle">
+      <sub><b>THE LEAD</b></sub><br />
+      <h2>Adithyaraj</h2>
+      <p>
+        Passionate about AI, Machine Learning &amp; Full-Stack Development.<br />
+        Tech Stack: JavaScript, TypeScript, CSS, Java, Python &amp; React.
+      </p>
+      <p>
+        <b>Location:</b> Kottayam, Kerala &nbsp;·&nbsp;
+        <b>Email:</b> <a href="mailto:adithyaraj1029@gmail.com">adithyaraj1029@gmail.com</a>
+      </p>
+      <p>
+        <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Fusers%2FAdhi1029&query=%24.public_repos&label=Repositories&color=3dd6c6&labelColor=0f1a1f&style=for-the-badge" alt="Public Repositories" />
+        <img src="https://komarev.com/ghpvc/?username=Adhi1029&label=Profile+Views&color=f0b849&labelColor=0f1a1f&style=for-the-badge" alt="Profile Views" />
+      </p>
+    </td>
+    <td width="24%" align="center" valign="middle">
+      <img src="https://github.com/Adhi1029.png" width="150" alt="Adithyaraj Profile Picture" />
+    </td>
+  </tr>
 </table>
 
-<table width="100%">
-<tr>
-<td width="33%" valign="top"><h3><a href="https://github.com/Adhi1029/ai-assistant">ai-assistant</a></h3><p>Nexus AI is a premium, multimodal web assistant built with React. It features ultra-fast text inference via Groq, intelligent routing to Gemini for vi</p><p><sub>JavaScript · ⭐ 0</sub></p></td>
-<td width="33%" valign="top"><h3><a href="https://github.com/Adhi1029/weather-app">weather-app</a></h3><p>A selected public project.</p><p><sub>TypeScript · ⭐ 0</sub></p></td>
-<td width="33%" valign="top"><h3><a href="https://github.com/Adhi1029/distributed-file-storage">distributed-file-storage</a></h3><p>A fault-tolerant, distributed file storage system utilizing a multi-server Node.js backend behind an Nginx load balancer. It ensures high availability</p><p><sub>HTML · ⭐ 0</sub></p></td>
-</tr>
-</table>
+---
 
-<h2>Technical toolkit</h2>
+<!-- 3. Featured Repo: Leetcode-Problems -->
+### Featured · LeetCode Consistency
 
-<p align="center">
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/stack?username=adhi1029&theme=github-dark&avatar=https%3A%2F%2Favatars.githubusercontent.com%2Fu%2F178400392%3Fu%3Da5bef461920067598f14cba3b896ee97f7aec6f3%26v%3D4&v=recruiter-stack-1&mode=light" />
-  <img src="https://www.gitskins.com/api/section/stack?username=adhi1029&theme=github-dark&avatar=https%3A%2F%2Favatars.githubusercontent.com%2Fu%2F178400392%3Fu%3Da5bef461920067598f14cba3b896ee97f7aec6f3%26v%3D4&v=recruiter-stack-1&mode=dark" width="100%" alt="Adithyaraj technology stack" />
-</picture>
-</p>
+<div align="center">
+  <a href="https://github.com/Adhi1029/Leetcode-Problems">
+    <img src="https://github-readme-stats.vercel.app/api/pin/?username=Adhi1029&repo=Leetcode-Problems&bg_color=0f1a1f&title_color=f0b849&icon_color=3dd6c6&text_color=edf6f7&border_color=1e333a&border_radius=12" alt="Leetcode-Problems Repository" />
+  </a>
+</div>
 
-<table width="100%">
-<tr>
-<td width="20%" align="center"><strong>JavaScript</strong><br /><sub>35% of public code</sub></td>
-<td width="20%" align="center"><strong>TypeScript</strong><br /><sub>29% of public code</sub></td>
-<td width="20%" align="center"><strong>CSS</strong><br /><sub>14% of public code</sub></td>
-<td width="20%" align="center"><strong>Java</strong><br /><sub>13% of public code</sub></td>
-<td width="20%" align="center"><strong>Python</strong><br /><sub>5% of public code</sub></td>
-</tr>
-</table>
+---
 
-<h2>Consistency signal</h2>
+<!-- 4. Projects (First 5 Ascending A-Z + Collapsible Rest — Native GitHub Accordions) -->
+### Projects (A → Z)
 
-<p align="center">
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/heatmap?username=adhi1029&theme=github-dark&avatar=https%3A%2F%2Favatars.githubusercontent.com%2Fu%2F178400392%3Fu%3Da5bef461920067598f14cba3b896ee97f7aec6f3%26v%3D4&v=recruiter-heatmap-1&mode=light" />
-  <img src="https://www.gitskins.com/api/section/heatmap?username=adhi1029&theme=github-dark&avatar=https%3A%2F%2Favatars.githubusercontent.com%2Fu%2F178400392%3Fu%3Da5bef461920067598f14cba3b896ee97f7aec6f3%26v%3D4&v=recruiter-heatmap-1&mode=dark" width="100%" alt="Adithyaraj contribution activity" />
-</picture>
-</p>
+<details>
+  <summary><b>Adhi1029</b> · <code>Profile README</code></summary>
+  <p>Personal GitHub profile repository. · <a href="https://github.com/Adhi1029/Adhi1029">Open repo →</a></p>
+</details>
 
-<hr />
+<details>
+  <summary><b>ai-assistant</b> · <code>JavaScript</code></summary>
+  <p>AI assistant web project. · <a href="https://github.com/Adhi1029/ai-assistant">Open repo →</a></p>
+</details>
 
-<table width="100%">
-<tr>
-<td width="62%" valign="middle"><h2>Let’s talk about the next build</h2><p>Open to thoughtful teams, ambitious products, and useful engineering work.</p></td>
-<td width="38%" valign="middle" align="right"><a href="https://github.com/adhi1029">GitHub</a></td>
-</tr>
-</table>
+<details>
+  <summary><b>ai_therapist_website</b> · <code>JavaScript</code></summary>
+  <p>Web application for an AI therapist interface. · <a href="https://github.com/Adhi1029/ai_therapist_website">Open repo →</a></p>
+</details>
 
-<p align="center"><sub>Adithyaraj · recruiter-ready profile generated with <a href="https://www.gitskins.com/github-profile-readme-generator?utm_source=github_readme&amp;utm_medium=readme&amp;utm_campaign=footer&amp;utm_content=adhi1029">GitSkins</a></sub></p>
+<details>
+  <summary><b>distributed-file-storage</b> · <code>HTML</code></summary>
+  <p>Distributed file storage project. · <a href="https://github.com/Adhi1029/distributed-file-storage">Open repo →</a></p>
+</details>
+
+<details>
+  <summary><b>fake_news_detection</b> · <code>JavaScript</code></summary>
+  <p>Fake news detection application. · <a href="https://github.com/Adhi1029/fake_news_detection">Open repo →</a></p>
+</details>
+
+<details>
+  <summary><b>Show more repositories (Page 2+) →</b></summary>
+  <br />
+
+  <details>
+    <summary><b>Leetcode-Problems</b> · <code>DSA</code></summary>
+    <p>Consistent LeetCode problem solutions and notes. · <a href="https://github.com/Adhi1029/Leetcode-Problems">Open repo →</a></p>
+  </details>
+
+  <details>
+    <summary><b>smart_reasoning_system</b> · <code>JavaScript</code></summary>
+    <p>Smart reasoning system project. · <a href="https://github.com/Adhi1029/smart_reasoning_system">Open repo →</a></p>
+  </details>
+
+  <details>
+    <summary><b>todo-calendar</b></summary>
+    <p>To-do and calendar scheduling project. · <a href="https://github.com/Adhi1029/todo-calendar">Open repo →</a></p>
+  </details>
+
+  <details>
+    <summary><b>weather-app</b> · <code>TypeScript</code></summary>
+    <p>TypeScript weather application. · <a href="https://github.com/Adhi1029/weather-app">Open repo →</a></p>
+  </details>
+
+  <!-- Add your remaining 7 repositories here in alphabetical order -->
+</details>
+
+---
+
+<!-- 5. Live Contribution Activity Graph (Native README Alternative to 3D City) -->
+### Contribution Activity
+
+<div align="center">
+  <img src="https://github-readme-activity-graph.vercel.app/graph?username=Adhi1029&bg_color=0f1a1f&color=8ba3ad&line=3dd6c6&point=f0b849&area=true&area_color=1b6b68&hide_border=false&custom_title=Contribution+Activity" width="100%" alt="Contribution Activity Graph" />
+</div>
+
+---
+
+<!-- 6. Languages Overview Without Username (Native README Alternative to Repo Galaxy) -->
+### Language Breakdown
+
+<div align="center">
+  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=Adhi1029&layout=donut&langs_count=6&bg_color=0f1a1f&title_color=f0b849&text_color=edf6f7&border_color=1e333a&border_radius=12" alt="Top Languages" />
+</div>
+
+---
+
+<!-- 7. Totals Box: Contributions · Streak · Repositories -->
+### Stats & Streak
+
+<div align="center">
+  <img height="175" src="https://github-readme-streak-stats.herokuapp.com/?user=Adhi1029&background=0f1a1f&border=1e333a&stroke=1e333a&ring=f0b849&fire=f0b849&currStreakNum=edf6f7&sideNums=3dd6c6&currStreakLabel=f0b849&sideLabels=8ba3ad&dates=8ba3ad&border_radius=12" alt="Contribution Streak & Total Contributions" />
+  <img height="175" src="https://github-readme-stats.vercel.app/api?username=Adhi1029&show_icons=true&include_all_commits=true&bg_color=0f1a1f&title_color=f0b849&icon_color=3dd6c6&text_color=edf6f7&border_color=1e333a&border_radius=12" alt="GitHub Stats" />
+</div>
+
+<!-- Animated Footer Wave -->
+<div align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0b1117,50:0c3536,100:1b6b68&height=100&section=footer" width="100%" alt="Footer Wave" />
+</div>

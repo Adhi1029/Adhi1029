@@ -29,7 +29,7 @@
 </div>
 
 <details>
-  <summary><b>Adhi1029</b> · <code>—</code></summary>
+  <summary><b>Adhi1029</b> · <code>Python</code></summary>
   <p>No description provided.<br /><sub>Last updated: 20 Dec 2026 · <a href="https://github.com/Adhi1029/Adhi1029">Open repository →</a></sub></p>
 </details>
 
@@ -139,5 +139,5 @@
 
 <!-- 8. Minimal Footer -->
 <p align="center">
-  <sub>Last refreshed 20 Dec 2026, 06:59 PM IST</sub>
+  <sub>Last refreshed 20 Dec 2026, 07:00 PM IST</sub>
 </p>

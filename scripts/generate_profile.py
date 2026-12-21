@@ -1999,13 +1999,16 @@ def draw_planet_svg(kind: str, base_col: str, r: float, uid: str) -> str:
 
 
 def render_repo_galaxy(data: dict[str, Any]) -> tuple[str, list[dict[str, Any]]]:
-    """Render an animated solar-system Repo Galaxy revolving around Adhi1029.
+    """Render an angled 3D perspective solar system revolving around Adhi1029.
 
-    Every repository is rendered as a distinct content-themed planet orbiting
-    smoothly along concentric circular tracks at one consistent angular speed
-    (so zero collisions ever occur at any angle), while its label counter-rotates
-    to remain 100% upright and readable.
-    Left panel intentionally omits the username.
+    - Tilted elliptical perspective orbits (inspired by classic 3D solar-system plots).
+    - Every planet travels one-way LEFT -> RIGHT across the front (bottom) arc in
+      a randomized, organic order.
+    - Full orbit paths are hidden; each planet drags a fading, glowing neon comet
+      trail locked strictly behind it along its exact elliptical path.
+    - Every repository keeps its distinct content-themed planet illustration and
+      a clean upright label with a delicate vertical callout tick.
+    - Left panel intentionally omits the username.
     """
     w, h = 920, 496
     repos = data["repos"]
@@ -2042,163 +2045,236 @@ def render_repo_galaxy(data: dict[str, Any]) -> tuple[str, list[dict[str, Any]]]
         )
     lang_bars = "\n".join(lang_bars_svg)
 
-    # Right solar-system panel bounds
+    # Right 3D perspective space panel bounds
     gx0, gy0, gx1, gy1 = 294.0, 20.0, 898.0, 476.0
     gcx = (gx0 + gx1) / 2.0  # 596.0
-    gcy = (gy0 + gy1) / 2.0  # 248.0
+    gcy = (gy0 + gy1) / 2.0 + 4.0  # 252.0 (slight optical drop for upper labels)
 
-    # Shared uniform orbit period (3 * 9.6s = 28.8s) so motion is silky & synchronized
-    orbit_dur = "28.8s"
-
-    # Background twinkling starfield
-    rng = random.Random(2026)
+    # Rich deep-space twinkling starfield
+    rng_stars = random.Random(2026)
     bg_stars_parts = []
-    for i in range(78):
-        sx = rng.uniform(gx0 + 10, gx1 - 10)
-        sy = rng.uniform(gy0 + 10, gy1 - 10)
-        sr = rng.choice([0.7, 0.9, 1.1, 1.4])
-        col = TEAL_BRIGHT if i % 4 == 0 else (GOLD if i % 9 == 0 else MUTED)
-        beg = f"{(i % 4) * 1.2:.1f}s"
+    for i in range(118):
+        sx = rng_stars.uniform(gx0 + 8, gx1 - 8)
+        sy = rng_stars.uniform(gy0 + 8, gy1 - 8)
+        sr = rng_stars.choice([0.55, 0.75, 0.95, 1.15, 1.4])
+        col = TEAL_BRIGHT if i % 5 == 0 else (GOLD if i % 11 == 0 else "#b8d0d8")
+        beg = f"{(i % 6) * 0.8:.1f}s"
         bg_stars_parts.append(
-            f'    <circle cx="{sx:.1f}" cy="{sy:.1f}" r="{sr}" fill="{col}" opacity="0.25">'
-            f'<animate attributeName="opacity" values="0.18;0.92;0.18" dur="{DUR_MED}" begin="{beg}" repeatCount="indefinite" />'
+            f'    <circle cx="{sx:.1f}" cy="{sy:.1f}" r="{sr}" fill="{col}" opacity="0.28">'
+            f'<animate attributeName="opacity" values="0.14;0.90;0.14" dur="{DUR_MED}" begin="{beg}" repeatCount="indefinite" />'
             f"</circle>"
         )
     bg_stars_svg = "\n".join(bg_stars_parts)
 
-    # Dynamically allocate ALL repos across concentric circular rings
-    # Tuned for 16 repos -> [2, 4, 4, 6] on r=[76, 118, 158, 196] (99.7% overlap-free across 360°)
-    if total_repos <= 4:
-        ring_caps = [total_repos]
-        ring_radii = [120.0]
-    elif total_repos <= 10:
-        r1 = max(2, total_repos // 3)
-        ring_caps = [r1, total_repos - r1]
-        ring_radii = [86.0, 156.0]
-    elif total_repos <= 16:
-        ring_caps = [2, 4, 4, max(1, total_repos - 10)]
-        ring_caps = [c for c in ring_caps if c > 0]
-        base_radii = [76.0, 118.0, 158.0, 196.0]
-        ring_radii = base_radii[: len(ring_caps)]
-    else:
-        n_rings = min(5, max(4, math.ceil(total_repos / 5)))
-        weights = [1.0 + i * 0.55 for i in range(n_rings)]
-        wsum = sum(weights)
-        ring_caps = [max(2, round(total_repos * wt / wsum)) for wt in weights]
-        diff = total_repos - sum(ring_caps)
-        ring_caps[-1] += diff
-        ring_radii = [
-            74.0 + (196.0 - 74.0) * (idx / max(1, n_rings - 1))
-            for idx in range(n_rings)
-        ]
+    # Neon trail colors alternating electric cyan/teal & gold with subtle blue/violet accents
+    neon_palette = [
+        (TEAL, TEAL_BRIGHT),
+        (GOLD, "#ffe9a6"),
+        ("#5da9e9", "#bce0ff"),
+        (TEAL, "#b6fff6"),
+        ("#e8a849", "#fff0be"),
+        ("#9b7ede", "#d8c8ff"),
+    ]
 
-    # Put profile beacon / iconic featured repos neatly on inner orbits for visual balance
-    def sort_key(r: dict[str, Any]) -> tuple[int, str]:
-        nm = r["name"].lower()
-        if nm == owner_login.lower():
-            return (0, nm)
-        if nm == FEATURED_REPO.lower():
-            return (1, nm)
-        return (2, nm)
+    # Build deterministic randomized ordering for organic 3D perspective orbits
+    rng_orb = random.Random(1029)
+    orbit_order = list(repos)
+    rng_orb.shuffle(orbit_order)
 
-    ordered_repos = sorted(repos, key=sort_key)
-
+    # Place profile beacon near inner-mid so it glows gracefully near the sun
+    orbit_defs_paths: list[str] = []
+    neon_trails_svg: list[str] = []
+    planets_motion_svg: list[str] = []
     planet_clips: list[str] = []
-    orbit_tracks_svg: list[str] = []
-    orbiting_planets_svg: list[str] = []
     placed_labels: list[dict[str, Any]] = []
-    label_font = 8.1
-    repo_idx = 0
-    ring_phases = [46.6, 89.1, 140.7, 313.7, 25.0]
 
-    for ring_i, (cap, radius) in enumerate(zip(ring_caps, ring_radii)):
-        # Subtle glowing circular track
-        track_col = GOLD if ring_i == 0 else (TEAL if ring_i % 2 == 1 else BORDER_BRIGHT)
-        orbit_tracks_svg.append(
-            f'      <circle cx="{gcx:.1f}" cy="{gcy:.1f}" r="{radius:.1f}" fill="none" stroke="{track_col}" stroke-width="1.0" stroke-dasharray="3 6" opacity="0.42" />'
+    n_total = max(1, total_repos)
+    n_segs = 72  # smooth ellipse polyline with exact arc length
+    rx_min, rx_max = 96.0, 272.0
+    label_font = 8.0
+
+    # Shuffled phase slots so planets spread across ALL quadrants immediately while staying randomized
+    phase_slots = list(range(n_total))
+    rng_orb.shuffle(phase_slots)
+
+    for idx, repo in enumerate(orbit_order):
+        frac = idx / max(1, n_total - 1) if n_total > 1 else 0.5
+        # Smooth radial spread with slight organic jitter
+        rx = rx_min + (rx_max - rx_min) * frac + rng_orb.uniform(-3.0, 3.0)
+        rx = max(92.0, min(274.0, rx))
+        # Strong 3D perspective flattening (0.34..0.52) — tilted angled solar system, clear of central sun
+        aspect = rng_orb.uniform(0.34, 0.50)
+        # Give occasional outer/featured orbits a slightly bolder tilted crossing angle
+        is_special = repo["name"].lower() in (FEATURED_REPO.lower(), "youtube_summary", "distributed-file-storage")
+        if is_special:
+            aspect = min(0.56, aspect + 0.08)
+        ry = max(36.0, rx * aspect)
+        # Tilt inclination angle (in degrees) like Ceres/Pluto crossing planes
+        tilt_deg = rng_orb.uniform(-17.0, 15.0)
+        tilt_rad = math.radians(tilt_deg)
+        ct, st = math.cos(tilt_rad), math.sin(tilt_rad)
+
+        # Build exact closed CCW ellipse polyline (SVG screen coords: bottom arc moves LEFT -> RIGHT!)
+        pts: list[tuple[float, float]] = []
+        for s in range(n_segs):
+            theta = (2.0 * math.pi * s) / n_segs
+            ex = rx * math.cos(theta)
+            ey = -ry * math.sin(theta)  # minus => θ=π(left)->3π/2(bottom)->2π(right) = LEFT→RIGHT front!
+            px = gcx + ex * ct - ey * st
+            py = gcy + ex * st + ey * ct
+            pts.append((px, py))
+
+        # Exact closed arc length P
+        perim = 0.0
+        for s in range(n_segs):
+            x1, y1 = pts[s]
+            x2, y2 = pts[(s + 1) % n_segs]
+            perim += math.hypot(x2 - x1, y2 - y1)
+
+        d_parts = [f"M {pts[0][0]:.2f} {pts[0][1]:.2f}"]
+        for px, py in pts[1:]:
+            d_parts.append(f"L {px:.2f} {py:.2f}")
+        d_parts.append("Z")
+        path_d = " ".join(d_parts)
+        orb_id = f"orb_{idx}"
+        orbit_defs_paths.append(f'    <path id="{orb_id}" d="{path_d}" />')
+
+        # Varied smooth durations (Kepler-ish: inner faster, outer slower) & balanced random starting phase
+        dur_sec = 14.4 + frac * 14.4 + rng_orb.uniform(-1.0, 1.0)
+        dur_str = f"{dur_sec:.1f}s"
+        phase_frac = ((phase_slots[idx] + rng_orb.uniform(0.15, 0.85)) / n_total) % 1.0
+        begin_str = f"{-phase_frac * dur_sec:.2f}s"
+
+        # Choose vibrant neon trail pair (respecting language tone & cyan/gold vibe)
+        pl_name = repo["primary_language"] or ""
+        if pl_name == "TypeScript":
+            trail_col, hot_col = (TEAL, "#b8fff7")
+        elif pl_name == "JavaScript":
+            trail_col, hot_col = (GOLD, "#fff0bd")
+        elif pl_name == "Python":
+            trail_col, hot_col = ("#5da9e9", "#cce8ff")
+        elif pl_name == "Java":
+            trail_col, hot_col = ("#f0944d", "#ffe3b8")
+        elif pl_name == "HTML":
+            trail_col, hot_col = ("#e87a7a", "#ffd1d1")
+        else:
+            trail_col, hot_col = neon_palette[idx % len(neon_palette)]
+
+        # 3-layer tapered fading neon trail (rest of orbit path is COMPLETELY hidden!)
+        for seg_frac, sw, op, col, use_glow in (
+            (0.28, 2.2, 0.14, trail_col, False),
+            (0.16, 1.95, 0.50, trail_col, True),
+            (0.055, 1.85, 0.96, hot_col, True),
+        ):
+            seg_len = perim * seg_frac
+            gap_len = max(1.0, perim - seg_len)
+            filt_attr = ' filter="url(#neonGlow)"' if use_glow else ""
+            neon_trails_svg.append(
+                f'      <use href="#{orb_id}" fill="none" stroke="{col}" stroke-width="{sw}" '
+                f'stroke-linecap="round" stroke-dasharray="{seg_len:.2f} {gap_len:.2f}" '
+                f'opacity="{op}"{filt_attr}>'
+                f'<animate attributeName="stroke-dashoffset" from="{seg_len:.2f}" to="{seg_len - perim:.2f}" '
+                f'dur="{dur_str}" begin="{begin_str}" calcMode="linear" repeatCount="indefinite" />'
+                f"</use>"
+            )
+
+        # Distinct content-themed planet art (upright — NO rotate="auto"!)
+        kind = classify_planet_kind(repo, owner_login)
+        p_col = lang_color(repo["primary_language"], idx)
+        repo_bytes = sum(repo["languages"].values())
+        pr = 7.4 + min(2.4, math.sqrt(repo["stars"]) * 0.8 + math.log10(max(10, repo_bytes)) * 0.18)
+        pr = min(9.8, pr)
+
+        uid = f"{idx + 1}"
+        planet_clips.append(
+            f'    <clipPath id="pl_{uid}"><circle cx="0" cy="0" r="{pr:.1f}" /></clipPath>'
         )
-        phase_deg = ring_phases[ring_i % len(ring_phases)]
-        for slot_i in range(cap):
-            if repo_idx >= total_repos:
-                break
-            repo = ordered_repos[repo_idx]
-            repo_idx += 1
-            angle_deg = phase_deg + (360.0 * slot_i) / cap
-            ang_rad = math.radians(angle_deg)
-            px = gcx + math.cos(ang_rad) * radius
-            py = gcy + math.sin(ang_rad) * radius
+        planet_art = draw_planet_svg(kind, p_col, pr, uid)
 
-            kind = classify_planet_kind(repo, owner_login)
-            p_col = lang_color(repo["primary_language"], repo_idx)
-            # Planet radius gently scaled by content / stars
-            repo_bytes = sum(repo["languages"].values())
-            pr = 7.6 + min(2.6, math.sqrt(repo["stars"]) * 0.9 + math.log10(max(10, repo_bytes)) * 0.2)
-            pr = min(10.4, pr)
+        # Ceres/Pluto style clean upright label floating above planet with tiny vertical tick
+        label_txt = truncate(repo["name"], 17)
+        lw = estimate_text_width(label_txt, label_font, mono=True) + 7.5
+        lh = 11.4
+        tick_top = -(pr + 10.0)
+        pill_y = tick_top - lh
 
-            uid = f"{repo_idx}"
-            planet_clips.append(
-                f'    <clipPath id="pl_{uid}"><circle cx="0" cy="0" r="{pr:.1f}" /></clipPath>'
-            )
-            planet_art = draw_planet_svg(kind, p_col, pr, uid)
+        # 3D depth cueing synced with CCW orbit:
+        # t=0 (right, mid) -> t=0.25 (top/BACK, small & dim) -> t=0.5 (left, mid) -> t=0.75 (bottom/FRONT, large & bright) -> t=1.0
+        planets_motion_svg.append(
+            f'      <g>\n'
+            f'        <animateMotion dur="{dur_str}" begin="{begin_str}" calcMode="linear" repeatCount="indefinite">\n'
+            f'          <mpath href="#{orb_id}" />\n'
+            f'        </animateMotion>\n'
+            f'        <animate attributeName="opacity" values="0.88;0.58;0.88;1.0;0.88" keyTimes="0;0.25;0.5;0.75;1" dur="{dur_str}" begin="{begin_str}" repeatCount="indefinite" />\n'
+            f'        <g>\n'
+            f'          <animateTransform attributeName="transform" type="scale" values="0.94;0.76;0.94;1.08;0.94" keyTimes="0;0.25;0.5;0.75;1" dur="{dur_str}" begin="{begin_str}" repeatCount="indefinite" />\n'
+            f'          <circle cx="0" cy="0" r="{pr + 4.8:.1f}" fill="{trail_col}" opacity="0.22" />\n'
+            f'          {planet_art}\n'
+            f'          <line x1="0" y1="{-pr - 1.5:.1f}" x2="0" y2="{tick_top:.1f}" stroke="{hot_col}" stroke-width="0.8" opacity="0.72" />\n'
+            f'          <rect x="{-lw / 2:.1f}" y="{pill_y:.1f}" width="{lw:.1f}" height="{lh:.1f}" rx="3.2" fill="{BG}" stroke="{trail_col}" stroke-width="0.55" stroke-opacity="0.62" opacity="0.88" />\n'
+            f'          <text x="0" y="{pill_y + 8.3:.1f}" fill="{TEXT}" font-family="{MONO_STACK}" font-size="{label_font}" text-anchor="middle">{esc(label_txt)}</text>\n'
+            f'        </g>\n'
+            f'      </g>'
+        )
 
-            # Label pill positioned cleanly beneath planet center, counter-rotated upright
-            label_txt = truncate(repo["name"], 16)
-            lw = estimate_text_width(label_txt, label_font, mono=True) + 7.0
-            lh = 11.6
-            ly_off = pr + 5.2
-            bx0 = px - lw / 2.0
-            by0 = py + ly_off
-
-            orbiting_planets_svg.append(
-                f'        <g transform="translate({px:.1f} {py:.1f})">\n'
-                f'          <circle cx="0" cy="0" r="{pr + 4.5:.1f}" fill="{p_col}" opacity="0.16">\n'
-                f'            <animate attributeName="opacity" values="0.10;0.28;0.10" dur="{DUR_MED}" begin="0s" repeatCount="indefinite" />\n'
-                f'          </circle>\n'
-                f'          {planet_art}\n'
-                f'        </g>\n'
-                f'        <g>\n'
-                f'          <animateTransform attributeName="transform" type="rotate" from="0 {px:.1f} {py:.1f}" to="-360 {px:.1f} {py:.1f}" dur="{orbit_dur}" repeatCount="indefinite" />\n'
-                f'          <rect x="{bx0:.1f}" y="{by0:.1f}" width="{lw:.1f}" height="{lh:.1f}" rx="3.5" fill="{BG}" stroke="{p_col}" stroke-width="0.55" stroke-opacity="0.48" opacity="0.90" />\n'
-                f'          <text x="{px:.1f}" y="{by0 + 8.6:.1f}" fill="{TEXT}" font-family="{MONO_STACK}" font-size="{label_font}" text-anchor="middle">{esc(label_txt)}</text>\n'
-                f'        </g>'
-            )
-            placed_labels.append(
-                {
-                    "name": label_txt,
-                    "kind": kind,
-                    "ring": ring_i,
-                    "radius": radius,
-                    "box": (bx0, by0, bx0 + lw, by0 + lh),
-                }
-            )
+        # Sample initial position for verification metadata
+        sx0, sy0 = pts[int(phase_frac * n_segs) % n_segs]
+        placed_labels.append(
+            {
+                "name": label_txt,
+                "kind": kind,
+                "rx": rx,
+                "ry": ry,
+                "tilt_deg": tilt_deg,
+                "dur": dur_sec,
+                "begin": -phase_frac * dur_sec,
+                "perim": perim,
+                "x0": sx0,
+                "y0": sy0,
+            }
+        )
 
     clips_svg = "\n".join(planet_clips)
+    orbits_defs = "\n".join(orbit_defs_paths)
     defs = f"""    <linearGradient id="galBg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="{SURFACE}" />
-      <stop offset="100%" stop-color="#091218" />
+      <stop offset="100%" stop-color="#070e14" />
     </linearGradient>
     <radialGradient id="nebulaTeal" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="{TEAL}" stop-opacity="0.24" />
-      <stop offset="48%" stop-color="{TEAL_DIM}" stop-opacity="0.09" />
+      <stop offset="0%" stop-color="{TEAL}" stop-opacity="0.20" />
+      <stop offset="50%" stop-color="{TEAL_DIM}" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="{TEAL}" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="planeTiltGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="{GOLD}" stop-opacity="0.20" />
+      <stop offset="45%" stop-color="{TEAL}" stop-opacity="0.09" />
       <stop offset="100%" stop-color="{TEAL}" stop-opacity="0" />
     </radialGradient>
     <radialGradient id="sunCore" cx="42%" cy="38%" r="60%">
-      <stop offset="0%" stop-color="#ffe8a3" />
+      <stop offset="0%" stop-color="#fff4c4" />
       <stop offset="45%" stop-color="{GOLD}" />
       <stop offset="100%" stop-color="#c47f1d" />
     </radialGradient>
     <radialGradient id="sunHalo" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="{GOLD}" stop-opacity="0.65" />
-      <stop offset="45%" stop-color="{TEAL}" stop-opacity="0.22" />
+      <stop offset="0%" stop-color="{GOLD}" stop-opacity="0.72" />
+      <stop offset="40%" stop-color="{TEAL}" stop-opacity="0.22" />
       <stop offset="100%" stop-color="{TEAL}" stop-opacity="0" />
     </radialGradient>
+    <filter id="neonGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.4" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
     <clipPath id="galClip">
       <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="18" />
     </clipPath>
     <clipPath id="skyPanelClip">
       <rect x="{gx0:.0f}" y="{gy0:.0f}" width="{gx1 - gx0:.0f}" height="{gy1 - gy0:.0f}" rx="14" />
     </clipPath>
-{clips_svg}"""
+{clips_svg}
+{orbits_defs}"""
 
     body = f"""  <g clip-path="url(#galClip)">
     <rect x="0" y="0" width="{w}" height="{h}" fill="url(#galBg)" />
@@ -2209,45 +2285,46 @@ def render_repo_galaxy(data: dict[str, Any]) -> tuple[str, list[dict[str, Any]]]
     <text x="98" y="81" fill="{TEAL}" font-family="{FONT_STACK}" font-size="14" font-weight="600">repositories</text>
     <text x="98" y="98" fill="{MUTED}" font-family="{MONO_STACK}" font-size="11">{total_stars} star{"" if total_stars == 1 else "s"} total</text>
 
-    <text x="34" y="128" fill="{MUTED}" font-family="{FONT_STACK}" font-size="12">Every public repository orbits as</text>
-    <text x="34" y="145" fill="{MUTED}" font-family="{FONT_STACK}" font-size="12">a uniquely styled planet around</text>
-    <text x="34" y="162" fill="{MUTED}" font-family="{FONT_STACK}" font-size="12">the glowing solar core.</text>
+    <text x="34" y="128" fill="{MUTED}" font-family="{FONT_STACK}" font-size="12">Every repository orbits in 3D</text>
+    <text x="34" y="145" fill="{MUTED}" font-family="{FONT_STACK}" font-size="12">perspective, sweeping left → right</text>
+    <text x="34" y="162" fill="{MUTED}" font-family="{FONT_STACK}" font-size="12">with glowing fading neon trails.</text>
 
     <line x1="34" y1="190" x2="258" y2="190" stroke="{BORDER}" stroke-width="1" />
     <text x="34" y="212" fill="{TEAL_BRIGHT}" font-family="{MONO_STACK}" font-size="9.5" font-weight="600" letter-spacing="1">LANGUAGE ARMS (BY BYTES)</text>
 {lang_bars}
 
-    <!-- Right Revolving Solar System Panel -->
-    <rect x="{gx0:.0f}" y="{gy0:.0f}" width="{gx1 - gx0:.0f}" height="{gy1 - gy0:.0f}" rx="14" fill="{BG}" stroke="{BORDER}" stroke-width="1" />
+    <!-- Right 3D Perspective Solar System Panel -->
+    <rect x="{gx0:.0f}" y="{gy0:.0f}" width="{gx1 - gx0:.0f}" height="{gy1 - gy0:.0f}" rx="14" fill="#060c12" stroke="{BORDER}" stroke-width="1" />
     <g clip-path="url(#skyPanelClip)">
-      <ellipse cx="{gcx:.0f}" cy="{gcy:.0f}" rx="260" ry="188" fill="url(#nebulaTeal)">
+      <ellipse cx="{gcx:.0f}" cy="{gcy:.0f}" rx="285" ry="160" fill="url(#nebulaTeal)">
         <animate attributeName="opacity" values="0.72;1;0.72" dur="{DUR_MED}" repeatCount="indefinite" />
       </ellipse>
+      <ellipse cx="{gcx:.0f}" cy="{gcy:.0f}" rx="250" ry="86" fill="url(#planeTiltGlow)" transform="rotate(-6 {gcx:.0f} {gcy:.0f})" />
 {bg_stars_svg}
-{chr(10).join(orbit_tracks_svg)}
 
-      <!-- Revolving planet formation (uniform speed, upright counter-rotated labels) -->
-      <g>
-        <animateTransform attributeName="transform" type="rotate" from="0 {gcx:.1f} {gcy:.1f}" to="360 {gcx:.1f} {gcy:.1f}" dur="{orbit_dur}" repeatCount="indefinite" />
-{chr(10).join(orbiting_planets_svg)}
-      </g>
+      <!-- Fading neon comet trails (full orbit paths intentionally hidden) -->
+{chr(10).join(neon_trails_svg)}
 
       <!-- Glowing Central Star displaying Adhi1029 -->
       <g>
-        <circle cx="{gcx:.0f}" cy="{gcy:.0f}" r="48" fill="url(#sunHalo)">
+        <circle cx="{gcx:.0f}" cy="{gcy:.0f}" r="50" fill="url(#sunHalo)">
           <animate attributeName="r" values="42;56;42" dur="{DUR_MED}" repeatCount="indefinite" />
           <animate attributeName="opacity" values="0.68;1;0.68" dur="{DUR_MED}" repeatCount="indefinite" />
         </circle>
-        <circle cx="{gcx:.0f}" cy="{gcy:.0f}" r="33" fill="none" stroke="{GOLD}" stroke-width="1.0" stroke-dasharray="4 4" opacity="0.55">
-          <animateTransform attributeName="transform" type="rotate" from="0 {gcx:.0f} {gcy:.0f}" to="-360 {gcx:.0f} {gcy:.0f}" dur="{DUR_SLOW}" repeatCount="indefinite" />
-        </circle>
-        <circle cx="{gcx:.0f}" cy="{gcy:.0f}" r="28" fill="url(#sunCore)" stroke="#ffe9a6" stroke-width="1.4" />
-        <text x="{gcx:.0f}" y="{gcy:.1f}" fill="{BG}" font-family="{MONO_STACK}" font-size="9.6" font-weight="800" text-anchor="middle" dominant-baseline="central">{esc(owner_login)}</text>
+        <ellipse cx="{gcx:.0f}" cy="{gcy:.0f}" rx="40" ry="13" fill="none" stroke="{TEAL_BRIGHT}" stroke-width="0.9" stroke-dasharray="10 18" transform="rotate(-8 {gcx:.0f} {gcy:.0f})" opacity="0.52" filter="url(#neonGlow)" />
+        <circle cx="{gcx:.0f}" cy="{gcy:.0f}" r="27" fill="url(#sunCore)" stroke="#fff0b8" stroke-width="1.3" />
       </g>
+
+      <!-- Revolving content-themed planets (left -> right across front, upright labels) -->
+{chr(10).join(planets_motion_svg)}
+
+      <!-- Crisp central sun label badge kept readable above passing orbits -->
+      <rect x="{gcx - 27:.0f}" y="{gcy - 8:.0f}" width="54" height="16" rx="8" fill="{GOLD}" opacity="0.94" stroke="#fff0b8" stroke-width="0.9" />
+      <text x="{gcx:.0f}" y="{gcy:.1f}" fill="{BG}" font-family="{MONO_STACK}" font-size="9.0" font-weight="800" text-anchor="middle" dominant-baseline="central">{esc(owner_login)}</text>
     </g>
   </g>
   <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="18" fill="none" stroke="{BORDER}" stroke-width="1.5" />"""
-    return svg_shell(w, h, defs, body, f"Repo Galaxy — Revolving Solar System around {owner_login}"), placed_labels
+    return svg_shell(w, h, defs, body, f"Repo Galaxy — 3D Neon Orbits around {owner_login}"), placed_labels
 
 
 def render_stats_summary(data: dict[str, Any]) -> str:
@@ -2432,7 +2509,7 @@ def main() -> int:
         ),
         "contribution-city.svg": render_contribution_city(data),
         "hdr-galaxy.svg": render_header_svg(
-            "Repo Galaxy", "Revolving planets around Adhi1029", f"{n_repos} orbiting repos", TEAL
+            "Repo Galaxy", "3D neon orbits · left → right", f"{n_repos} orbiting repos", TEAL
         ),
         "hdr-stats.svg": render_header_svg(
             "Stats & Streak Summary", "All-time contributions & streaks", "Live snapshot", GOLD

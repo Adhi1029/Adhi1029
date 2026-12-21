@@ -2441,12 +2441,12 @@ def render_readme(data: dict[str, Any], now_ist: dt.datetime) -> str:
 
 <br />
 
-<!-- 4. Projects (ALL {total_repos} repos, A → Z) -->
+<!-- 4. Repo Galaxy -->
 <div align="center">
-  <img src="assets/hdr-projects.svg" width="100%" alt="Projects Header" />
+  <img src="assets/hdr-galaxy.svg" width="100%" alt="Repo Galaxy Header" />
+  <br />
+  <img src="assets/repo-galaxy.svg" width="100%" alt="Repo Galaxy — Spiral Language Map" />
 </div>
-
-{projects_md}
 
 <br />
 
@@ -2459,12 +2459,12 @@ def render_readme(data: dict[str, Any], now_ist: dt.datetime) -> str:
 
 <br />
 
-<!-- 6. Repo Galaxy -->
+<!-- 6. Projects (ALL {total_repos} repos, A → Z) -->
 <div align="center">
-  <img src="assets/hdr-galaxy.svg" width="100%" alt="Repo Galaxy Header" />
-  <br />
-  <img src="assets/repo-galaxy.svg" width="100%" alt="Repo Galaxy — Spiral Language Map" />
+  <img src="assets/hdr-projects.svg" width="100%" alt="Projects Header" />
 </div>
+
+{projects_md}
 
 <br />
 

@@ -23,7 +23,25 @@
 
 <br />
 
-<!-- 4. Projects (ALL 16 repos, A → Z) -->
+<!-- 4. Repo Galaxy -->
+<div align="center">
+  <img src="assets/hdr-galaxy.svg" width="100%" alt="Repo Galaxy Header" />
+  <br />
+  <img src="assets/repo-galaxy.svg" width="100%" alt="Repo Galaxy — Spiral Language Map" />
+</div>
+
+<br />
+
+<!-- 5. The City I Built This Year -->
+<div align="center">
+  <img src="assets/hdr-city.svg" width="100%" alt="Contribution City Header" />
+  <br />
+  <img src="assets/contribution-city.svg" width="100%" alt="The City I Built This Year — 3D Contribution Skyline" />
+</div>
+
+<br />
+
+<!-- 6. Projects (ALL 16 repos, A → Z) -->
 <div align="center">
   <img src="assets/hdr-projects.svg" width="100%" alt="Projects Header" />
 </div>
@@ -107,24 +125,6 @@
   <summary><b>youtube_summary</b> · <code>TypeScript</code></summary>
   <p>No description provided.<br /><sub>Last updated: 03 Aug 2026 · <a href="https://github.com/Adhi1029/youtube_summary">Open repository →</a></sub></p>
 </details>
-
-<br />
-
-<!-- 5. The City I Built This Year -->
-<div align="center">
-  <img src="assets/hdr-city.svg" width="100%" alt="Contribution City Header" />
-  <br />
-  <img src="assets/contribution-city.svg" width="100%" alt="The City I Built This Year — 3D Contribution Skyline" />
-</div>
-
-<br />
-
-<!-- 6. Repo Galaxy -->
-<div align="center">
-  <img src="assets/hdr-galaxy.svg" width="100%" alt="Repo Galaxy Header" />
-  <br />
-  <img src="assets/repo-galaxy.svg" width="100%" alt="Repo Galaxy — Spiral Language Map" />
-</div>
 
 <br />
 

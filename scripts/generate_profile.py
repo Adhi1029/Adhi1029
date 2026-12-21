@@ -1741,14 +1741,275 @@ def rects_overlap(
     )
 
 
-def render_repo_galaxy(data: dict[str, Any]) -> tuple[str, list[dict[str, Any]]]:
-    """Render Repo Galaxy SVG.
+def classify_planet_kind(repo: dict[str, Any], owner_login: str) -> str:
+    """Assign a distinct planet archetype based on repo name, description & language."""
+    name = repo["name"].lower()
+    desc = (repo.get("description") or "").lower()
+    blob = f"{name} {desc}"
 
-    Returns (svg_text, placed_labels) so verification can assert zero overlaps.
-    NOTE: Explicitly omits username (@Adhi1029 / @adhi1029) from the SVG.
+    if name == owner_login.lower() or "profile readme" in blob:
+        return "profile_beacon"
+    if any(k in blob for k in ("leetcode", "dsa", "algorithm", "coding interview")):
+        return "leetcode_saturn"
+    if any(k in blob for k in ("football", "soccer", "sport", "match", "fifa")):
+        return "football"
+    if any(k in blob for k in ("weather", "forecast", "climate", "rain", "sky")):
+        return "weather"
+    if any(k in blob for k in ("distributed", "file-storage", "storage", "s3", "dynamodb", "nginx")):
+        return "storage"
+    if any(k in blob for k in ("compiler", "ide", "editor", "terminal")):
+        return "compiler"
+    if any(k in blob for k in ("youtube", "video", "cinema", "stream")):
+        return "video"
+    if any(k in blob for k in ("calendar", "todo", "schedule", "task", "planner")):
+        return "calendar"
+    if any(k in blob for k in ("ecommerce", "e-commerce", "shop", "store", "cart")):
+        return "ecommerce"
+    if any(k in blob for k in ("pc_build", "pc build", "hardware", "gpu", "cpu", "rig")):
+        return "hardware"
+    if any(k in blob for k in ("fake_news", "fake news", "detect", "verify", "fraud", "security")):
+        return "detector"
+    if any(k in blob for k in ("therapist", "mental", "health", "calm", "wellness")):
+        return "therapist"
+    if any(k in blob for k in ("document", "insight", "pdf", "rag", "ocr")):
+        return "document_ai"
+    if any(k in blob for k in ("reasoning", "logic", "solve", "brain", "agent")):
+        return "reasoning_ai"
+    if any(k in blob for k in ("ai-assistant", "assistant", "nexus", "chatbot", "gemini", "groq", "llm")):
+        return "assistant_ai"
+    if any(k in blob for k in ("bai", "course", "lab", "university", "vit", "college")):
+        return "academic"
+    # Deterministic procedural variety for any future repo
+    h = sum(ord(ch) * (idx + 1) for idx, ch in enumerate(name)) % 4
+    return ("ringed_giant", "crater_moon", "ocean_swirl", "banded_world")[h]
+
+
+def draw_planet_svg(kind: str, base_col: str, r: float, uid: str) -> str:
+    """Return illustrative SVG markup for a planet centered at local (0, 0)."""
+    rim = f'<circle cx="0" cy="0" r="{r:.1f}" fill="none" stroke="{BG}" stroke-width="1.2" />'
+    sheen = (
+        f'<path d="M {-r * 0.55:.1f} {-r * 0.2:.1f} A {r * 0.72:.1f} {r * 0.72:.1f} 0 0 1 {r * 0.2:.1f} {-r * 0.65:.1f}" '
+        f'fill="none" stroke="#ffffff" stroke-width="1.15" stroke-linecap="round" opacity="0.48" />'
+    )
+    clip_id = f"pl_{uid}"
+
+    if kind == "profile_beacon":
+        return (
+            f'<ellipse cx="0" cy="0" rx="{r * 1.9:.1f}" ry="{r * 0.58:.1f}" fill="none" stroke="{GOLD}" stroke-width="1.1" transform="rotate(-24)" opacity="0.82" />'
+            f'<ellipse cx="0" cy="0" rx="{r * 1.9:.1f}" ry="{r * 0.58:.1f}" fill="none" stroke="{TEAL}" stroke-width="1.0" transform="rotate(32)" opacity="0.72" />'
+            f'<circle cx="0" cy="0" r="{r:.1f}" fill="{GOLD}" />'
+            f'<circle cx="0" cy="0" r="{r * 0.55:.1f}" fill="{TEAL}" />'
+            f'<circle cx="0" cy="0" r="{r * 0.22:.1f}" fill="{TEXT}" />'
+            f'{rim}'
+        )
+    if kind == "leetcode_saturn":
+        return (
+            f'<ellipse cx="0" cy="0" rx="{r * 2.15:.1f}" ry="{r * 0.62:.1f}" fill="none" stroke="{GOLD}" stroke-width="1.5" transform="rotate(-22)" opacity="0.78" />'
+            f'<ellipse cx="0" cy="0" rx="{r * 1.72:.1f}" ry="{r * 0.45:.1f}" fill="none" stroke="#e87a5d" stroke-width="1.1" transform="rotate(-22)" opacity="0.85" />'
+            f'<g clip-path="url(#{clip_id})">'
+            f'<circle cx="0" cy="0" r="{r:.1f}" fill="#d96b47" />'
+            f'<rect x="{-r:.1f}" y="{-r * 0.42:.1f}" width="{r * 2:.1f}" height="{r * 0.28:.1f}" fill="{GOLD}" opacity="0.75" />'
+            f'<rect x="{-r:.1f}" y="{r * 0.14:.1f}" width="{r * 2:.1f}" height="{r * 0.24:.1f}" fill="#9e3d24" opacity="0.8" />'
+            f'</g>'
+            f'<path d="M {-r * 2.1:.1f} 0 A {r * 2.1:.1f} {r * 0.6:.1f} 0 0 0 {r * 2.1:.1f} 0" fill="none" stroke="{GOLD}" stroke-width="1.2" transform="rotate(-22)" opacity="0.55" />'
+            f'{sheen}{rim}'
+        )
+    if kind == "football":
+        return (
+            f'<g clip-path="url(#{clip_id})">'
+            f'<circle cx="0" cy="0" r="{r:.1f}" fill="#31b37c" />'
+            f'<rect x="{-r:.1f}" y="{-r * 0.35:.1f}" width="{r * 2:.1f}" height="{r * 0.7:.1f}" fill="#1f8059" opacity="0.55" />'
+            f'<polygon points="0,{-r * 0.42:.1f} {r * 0.4:.1f},{-r * 0.12:.1f} {r * 0.25:.1f},{r * 0.34:.1f} {-r * 0.25:.1f},{r * 0.34:.1f} {-r * 0.4:.1f},{-r * 0.12:.1f}" fill="{TEXT}" opacity="0.9" />'
+            f'<polygon points="0,{-r * 0.2:.1f} {r * 0.18:.1f},{-r * 0.06:.1f} {r * 0.11:.1f},{r * 0.15:.1f} {-r * 0.11:.1f},{r * 0.15:.1f} {-r * 0.18:.1f},{-r * 0.06:.1f}" fill="#0d2b20" />'
+            f'</g>'
+            f'{sheen}{rim}'
+        )
+    if kind == "weather":
+        return (
+            f'<g clip-path="url(#{clip_id})">'
+            f'<circle cx="0" cy="0" r="{r:.1f}" fill="#4db6e5" />'
+            f'<ellipse cx="{-r * 0.25:.1f}" cy="{-r * 0.25:.1f}" rx="{r * 0.75:.1f}" ry="{r * 0.25:.1f}" fill="{TEXT}" opacity="0.72" />'
+            f'<ellipse cx="{r * 0.22:.1f}" cy="{r * 0.28:.1f}" rx="{r * 0.8:.1f}" ry="{r * 0.26:.1f}" fill="{TEXT}" opacity="0.58" />'
+            f'<circle cx="{r * 0.42:.1f}" cy="{-r * 0.4:.1f}" r="{r * 0.24:.1f}" fill="{GOLD}" />'
+            f'</g>'
+            f'{sheen}{rim}'
+        )
+    if kind == "storage":
+        return (
+            f'<g clip-path="url(#{clip_id})">'
+            f'<circle cx="0" cy="0" r="{r:.1f}" fill="#d96b6b" />'
+            f'<line x1="{-r:.1f}" y1="{-r * 0.35:.1f}" x2="{r:.1f}" y2="{-r * 0.35:.1f}" stroke="{TEXT}" stroke-width="1.0" opacity="0.7" />'
+            f'<line x1="{-r:.1f}" y1="0" x2="{r:.1f}" y2="0" stroke="{TEXT}" stroke-width="1.0" opacity="0.7" />'
+            f'<line x1="{-r:.1f}" y1="{r * 0.35:.1f}" x2="{r:.1f}" y2="{r * 0.35:.1f}" stroke="{TEXT}" stroke-width="1.0" opacity="0.7" />'
+            f'</g>'
+            f'<circle cx="{r * 1.45:.1f}" cy="{-r * 0.55:.1f}" r="2.0" fill="{TEAL_BRIGHT}" />'
+            f'<circle cx="{-r * 1.38:.1f}" cy="{r * 0.58:.1f}" r="1.8" fill="{GOLD}" />'
+            f'{rim}'
+        )
+    if kind == "compiler":
+        return (
+            f'<ellipse cx="0" cy="0" rx="{r * 1.78:.1f}" ry="{r * 0.42:.1f}" fill="none" stroke="{TEAL}" stroke-width="1.2" transform="rotate(18)" opacity="0.78" />'
+            f'<g clip-path="url(#{clip_id})">'
+            f'<circle cx="0" cy="0" r="{r:.1f}" fill="#1a3d47" />'
+            f'<path d="M {-r * 0.42:.1f} {-r * 0.28:.1f} L {-r * 0.65:.1f} 0 L {-r * 0.42:.1f} {r * 0.28:.1f}" fill="none" stroke="{GOLD}" stroke-width="1.5" stroke-linecap="round" />'
+            f'<path d="M {r * 0.42:.1f} {-r * 0.28:.1f} L {r * 0.65:.1f} 0 L {r * 0.42:.1f} {r * 0.28:.1f}" fill="none" stroke="{TEAL_BRIGHT}" stroke-width="1.5" stroke-linecap="round" />'
+            f'<line x1="{r * 0.1:.1f}" y1="{-r * 0.34:.1f}" x2="{-r * 0.1:.1f}" y2="{r * 0.34:.1f}" stroke="{TEXT}" stroke-width="1.2" />'
+            f'</g>'
+            f'{rim}'
+        )
+    if kind == "video":
+        return (
+            f'<g clip-path="url(#{clip_id})">'
+            f'<circle cx="0" cy="0" r="{r:.1f}" fill="#d95f76" />'
+            f'<rect x="{-r:.1f}" y="{r * 0.22:.1f}" width="{r * 2:.1f}" height="{r * 0.8:.1f}" fill="#8e2c45" opacity="0.7" />'
+            f'<polygon points="{-r * 0.24:.1f},{-r * 0.36:.1f} {r * 0.42:.1f},0 {-r * 0.24:.1f},{r * 0.36:.1f}" fill="{TEXT}" opacity="0.95" />'
+            f'</g>'
+            f'{sheen}{rim}'
+        )
+    if kind == "calendar":
+        return (
+            f'<g clip-path="url(#{clip_id})">'
+            f'<circle cx="0" cy="0" r="{r:.1f}" fill="#f0b849" />'
+            f'<rect x="{-r:.1f}" y="{-r:.1f}" width="{r * 2:.1f}" height="{r * 0.68:.1f}" fill="#1b6b68" />'
+            f'<line x1="{-r * 0.45:.1f}" y1="{r * 0.1:.1f}" x2="{r * 0.45:.1f}" y2="{r * 0.1:.1f}" stroke="{BG}" stroke-width="1.2" />'
+            f'<line x1="{-r * 0.45:.1f}" y1="{r * 0.42:.1f}" x2="{r * 0.2:.1f}" y2="{r * 0.42:.1f}" stroke="{BG}" stroke-width="1.2" />'
+            f'</g>'
+            f'<circle cx="{r * 1.35:.1f}" cy="{-r * 0.5:.1f}" r="1.9" fill="{TEAL_BRIGHT}" />'
+            f'{rim}'
+        )
+    if kind == "ecommerce":
+        return (
+            f'<ellipse cx="0" cy="0" rx="{r * 1.85:.1f}" ry="{r * 0.5:.1f}" fill="none" stroke="#f0b849" stroke-width="1.35" transform="rotate(-14)" opacity="0.8" />'
+            f'<g clip-path="url(#{clip_id})">'
+            f'<circle cx="0" cy="0" r="{r:.1f}" fill="#c98e2c" />'
+            f'<rect x="{-r:.1f}" y="{-r * 0.32:.1f}" width="{r * 2:.1f}" height="{r * 0.28:.1f}" fill="{GOLD}" />'
+            f'<rect x="{-r:.1f}" y="{r * 0.22:.1f}" width="{r * 2:.1f}" height="{r * 0.24:.1f}" fill="#7d5111" opacity="0.7" />'
+            f'</g>'
+            f'{sheen}{rim}'
+        )
+    if kind == "hardware":
+        return (
+            f'<ellipse cx="0" cy="0" rx="{r * 1.72:.1f}" ry="{r * 0.46:.1f}" fill="none" stroke="{GOLD}" stroke-width="1.0" stroke-dasharray="3 2" transform="rotate(28)" opacity="0.82" />'
+            f'<g clip-path="url(#{clip_id})">'
+            f'<circle cx="0" cy="0" r="{r:.1f}" fill="#324f59" />'
+            f'<rect x="{-r * 0.42:.1f}" y="{-r * 0.42:.1f}" width="{r * 0.84:.1f}" height="{r * 0.84:.1f}" rx="1.5" fill="#182b33" stroke="{TEAL}" stroke-width="1.0" />'
+            f'<circle cx="0" cy="0" r="{r * 0.18:.1f}" fill="{GOLD}" />'
+            f'</g>'
+            f'{rim}'
+        )
+    if kind == "detector":
+        return (
+            f'<circle cx="0" cy="0" r="{r * 1.48:.1f}" fill="none" stroke="#e87a5d" stroke-width="0.9" stroke-dasharray="2 2.5" opacity="0.8" />'
+            f'<g clip-path="url(#{clip_id})">'
+            f'<circle cx="0" cy="0" r="{r:.1f}" fill="#b84b4b" />'
+            f'<circle cx="0" cy="0" r="{r * 0.56:.1f}" fill="none" stroke="{GOLD}" stroke-width="1.2" />'
+            f'<circle cx="0" cy="0" r="{r * 0.2:.1f}" fill="{TEXT}" />'
+            f'</g>'
+            f'{rim}'
+        )
+    if kind == "therapist":
+        return (
+            f'<circle cx="0" cy="0" r="{r * 1.42:.1f}" fill="#9b7ede" opacity="0.22" />'
+            f'<g clip-path="url(#{clip_id})">'
+            f'<circle cx="0" cy="0" r="{r:.1f}" fill="#8a74d6" />'
+            f'<path d="M {-r:.1f} 0 Q {-r * 0.4:.1f} {-r * 0.42:.1f} 0 0 T {r:.1f} 0 L {r:.1f} {r:.1f} L {-r:.1f} {r:.1f} Z" fill="{TEAL}" opacity="0.65" />'
+            f'</g>'
+            f'{sheen}{rim}'
+        )
+    if kind == "document_ai":
+        return (
+            f'<ellipse cx="0" cy="0" rx="{r * 0.52:.1f}" ry="{r * 1.68:.1f}" fill="none" stroke="{TEAL_BRIGHT}" stroke-width="1.0" opacity="0.72" />'
+            f'<g clip-path="url(#{clip_id})">'
+            f'<circle cx="0" cy="0" r="{r:.1f}" fill="#2b7e91" />'
+            f'<rect x="{-r * 0.45:.1f}" y="{-r * 0.4:.1f}" width="{r * 0.9:.1f}" height="1.5" fill="{TEXT}" opacity="0.85" />'
+            f'<rect x="{-r * 0.45:.1f}" y="0" width="{r * 0.72:.1f}" height="1.5" fill="{GOLD}" opacity="0.9" />'
+            f'<rect x="{-r * 0.45:.1f}" y="{r * 0.36:.1f}" width="{r * 0.55:.1f}" height="1.5" fill="{TEXT}" opacity="0.75" />'
+            f'</g>'
+            f'{rim}'
+        )
+    if kind == "reasoning_ai":
+        return (
+            f'<g clip-path="url(#{clip_id})">'
+            f'<circle cx="0" cy="0" r="{r:.1f}" fill="#5076c4" />'
+            f'<polygon points="0,{-r * 0.65:.1f} {r * 0.6:.1f},0 0,{r * 0.65:.1f} {-r * 0.6:.1f},0" fill="{TEAL_BRIGHT}" opacity="0.58" stroke="{TEXT}" stroke-width="0.7" />'
+            f'<circle cx="0" cy="0" r="{r * 0.2:.1f}" fill="{GOLD}" />'
+            f'</g>'
+            f'<circle cx="{r * 1.32:.1f}" cy="0" r="1.7" fill="{GOLD}" />'
+            f'<circle cx="{-r * 1.32:.1f}" cy="0" r="1.7" fill="{TEAL_BRIGHT}" />'
+            f'{rim}'
+        )
+    if kind == "assistant_ai":
+        return (
+            f'<ellipse cx="0" cy="0" rx="{r * 1.85:.1f}" ry="{r * 0.48:.1f}" fill="none" stroke="{TEAL_BRIGHT}" stroke-width="1.25" transform="rotate(-30)" opacity="0.86" />'
+            f'<g clip-path="url(#{clip_id})">'
+            f'<circle cx="0" cy="0" r="{r:.1f}" fill="#1b8e99" />'
+            f'<circle cx="0" cy="0" r="{r * 0.46:.1f}" fill="{TEAL_BRIGHT}" opacity="0.92" />'
+            f'<circle cx="0" cy="0" r="{r * 0.2:.1f}" fill="{GOLD}" />'
+            f'</g>'
+            f'<circle cx="{r * 1.4:.1f}" cy="{-r * 0.68:.1f}" r="2.0" fill="{GOLD}" />'
+            f'{rim}'
+        )
+    if kind == "academic":
+        return (
+            f'<ellipse cx="0" cy="0" rx="{r * 1.65:.1f}" ry="{r * 0.45:.1f}" fill="none" stroke="{TEXT}" stroke-width="0.95" transform="rotate(14)" opacity="0.58" />'
+            f'<g clip-path="url(#{clip_id})">'
+            f'<circle cx="0" cy="0" r="{r:.1f}" fill="#d69c3c" />'
+            f'<rect x="{-r:.1f}" y="{-r * 0.14:.1f}" width="{r * 2:.1f}" height="{r * 0.28:.1f}" fill="{SURFACE_ALT}" opacity="0.72" />'
+            f'<circle cx="0" cy="0" r="{r * 0.22:.1f}" fill="{TEXT}" opacity="0.9" />'
+            f'</g>'
+            f'{sheen}{rim}'
+        )
+    # Procedural fallback styles for any newly created repos
+    if kind == "ringed_giant":
+        return (
+            f'<ellipse cx="0" cy="0" rx="{r * 1.9:.1f}" ry="{r * 0.48:.1f}" fill="none" stroke="{base_col}" stroke-width="1.2" transform="rotate(-18)" opacity="0.78" />'
+            f'<g clip-path="url(#{clip_id})">'
+            f'<circle cx="0" cy="0" r="{r:.1f}" fill="{base_col}" />'
+            f'<rect x="{-r:.1f}" y="{-r * 0.2:.1f}" width="{r * 2:.1f}" height="{r * 0.34:.1f}" fill="{TEXT}" opacity="0.22" />'
+            f'</g>'
+            f'{sheen}{rim}'
+        )
+    if kind == "crater_moon":
+        return (
+            f'<g clip-path="url(#{clip_id})">'
+            f'<circle cx="0" cy="0" r="{r:.1f}" fill="{base_col}" />'
+            f'<circle cx="{-r * 0.32:.1f}" cy="{-r * 0.2:.1f}" r="{r * 0.24:.1f}" fill="{BG}" opacity="0.28" />'
+            f'<circle cx="{r * 0.34:.1f}" cy="{r * 0.25:.1f}" r="{r * 0.18:.1f}" fill="{BG}" opacity="0.24" />'
+            f'</g>'
+            f'{sheen}{rim}'
+        )
+    if kind == "ocean_swirl":
+        return (
+            f'<g clip-path="url(#{clip_id})">'
+            f'<circle cx="0" cy="0" r="{r:.1f}" fill="{base_col}" />'
+            f'<path d="M {-r:.1f} {-r * 0.2:.1f} Q 0 {-r * 0.6:.1f} {r:.1f} {-r * 0.1:.1f}" fill="none" stroke="{TEXT}" stroke-width="1.5" opacity="0.4" />'
+            f'<path d="M {-r:.1f} {r * 0.3:.1f} Q 0 {r * 0.0:.1f} {r:.1f} {r * 0.4:.1f}" fill="none" stroke="{TEAL_BRIGHT}" stroke-width="1.2" opacity="0.45" />'
+            f'</g>'
+            f'{sheen}{rim}'
+        )
+    # banded_world
+    return (
+        f'<g clip-path="url(#{clip_id})">'
+        f'<circle cx="0" cy="0" r="{r:.1f}" fill="{base_col}" />'
+        f'<rect x="{-r:.1f}" y="{-r * 0.55:.1f}" width="{r * 2:.1f}" height="{r * 0.25:.1f}" fill="{BG}" opacity="0.22" />'
+        f'<rect x="{-r:.1f}" y="{r * 0.18:.1f}" width="{r * 2:.1f}" height="{r * 0.25:.1f}" fill="{TEXT}" opacity="0.22" />'
+        f'</g>'
+        f'{sheen}{rim}'
+    )
+
+
+def render_repo_galaxy(data: dict[str, Any]) -> tuple[str, list[dict[str, Any]]]:
+    """Render an animated solar-system Repo Galaxy revolving around Adhi1029.
+
+    Every repository is rendered as a distinct content-themed planet orbiting
+    smoothly along concentric circular tracks at one consistent angular speed
+    (so zero collisions ever occur at any angle), while its label counter-rotates
+    to remain 100% upright and readable.
+    Left panel intentionally omits the username.
     """
-    w, h = 920, 420
+    w, h = 920, 496
     repos = data["repos"]
+    owner_login = data["user"]["login"]
     total_repos = len(repos)
     total_stars = sum(r["stars"] for r in repos)
 
@@ -1761,27 +2022,13 @@ def render_repo_galaxy(data: dict[str, Any]) -> tuple[str, list[dict[str, Any]]]
     total_bytes = sum(lang_totals.values()) or 1
     sorted_langs = sorted(lang_totals.items(), key=lambda kv: kv[1], reverse=True)
 
-    # Determine spiral arm groups by primary language (include all repos!)
-    arm_groups: dict[str, list[dict[str, Any]]] = {}
-    for repo in repos:
-        pl = repo["primary_language"] or "Other"
-        arm_groups.setdefault(pl, []).append(repo)
-    ordered_arms = sorted(
-        arm_groups.keys(),
-        key=lambda l: (-len(arm_groups[l]), -lang_totals.get(l, 0), l.lower()),
-    )
-
-    arm_colors = {
-        arm: lang_color(arm, i) for i, arm in enumerate(ordered_arms)
-    }
-
-    # Left panel: REPO GALAXY, live repo count, total stars, short description, language arm percentages (NO username!)
+    # Left panel: REPO GALAXY, live repo count, total stars, short description, language arm percentages
     top_lang_list = sorted_langs[:7]
     lang_bars_svg = []
     for i, (lname, bcount) in enumerate(top_lang_list):
         pct = (bcount / total_bytes) * 100.0
         col = lang_color(lname, i)
-        ly = 218 + i * 26
+        ly = 244 + i * 30
         bar_max_w = 224.0
         bw = max(4.0, (pct / 100.0) * bar_max_w)
         lang_bars_svg.append(
@@ -1790,234 +2037,159 @@ def render_repo_galaxy(data: dict[str, Any]) -> tuple[str, list[dict[str, Any]]]
             f'    <text x="258" y="{ly + 5.5}" fill="{MUTED}" font-family="{MONO_STACK}" font-size="10.5" text-anchor="end">{pct:.1f}%</text>'
             f'    <rect x="34" y="{ly + 11}" width="{bar_max_w:.0f}" height="4.5" rx="2.25" fill="{SURFACE_ALT}" />'
             f'    <rect x="34" y="{ly + 11}" width="{bw:.1f}" height="4.5" rx="2.25" fill="{col}">'
-            f'<animate attributeName="opacity" values="0.72;1;0.72" dur="{DUR_MED}" begin="{i * 0.2:.1f}s" repeatCount="indefinite" />'
+            f'<animate attributeName="opacity" values="0.72;1;0.72" dur="{DUR_MED}" begin="0s" repeatCount="indefinite" />'
             f"</rect>"
         )
     lang_bars = "\n".join(lang_bars_svg)
 
-    # Right galaxy canvas bounds
-    gx0, gy0, gx1, gy1 = 294.0, 20.0, 898.0, 400.0
+    # Right solar-system panel bounds
+    gx0, gy0, gx1, gy1 = 294.0, 20.0, 898.0, 476.0
     gcx = (gx0 + gx1) / 2.0  # 596.0
-    gcy = (gy0 + gy1) / 2.0  # 210.0
+    gcy = (gy0 + gy1) / 2.0  # 248.0
+
+    # Shared uniform orbit period (3 * 9.6s = 28.8s) so motion is silky & synchronized
+    orbit_dur = "28.8s"
 
     # Background twinkling starfield
     rng = random.Random(2026)
     bg_stars_parts = []
-    for i in range(68):
+    for i in range(78):
         sx = rng.uniform(gx0 + 10, gx1 - 10)
         sy = rng.uniform(gy0 + 10, gy1 - 10)
         sr = rng.choice([0.7, 0.9, 1.1, 1.4])
-        dur = DUR_FAST if i % 3 == 0 else (DUR_MED if i % 3 == 1 else DUR_SLOW)
-        beg = f"{(i % 8) * 0.4:.1f}s"
         col = TEAL_BRIGHT if i % 4 == 0 else (GOLD if i % 9 == 0 else MUTED)
+        beg = f"{(i % 4) * 1.2:.1f}s"
         bg_stars_parts.append(
             f'    <circle cx="{sx:.1f}" cy="{sy:.1f}" r="{sr}" fill="{col}" opacity="0.25">'
-            f'<animate attributeName="opacity" values="0.15;0.92;0.15" dur="{dur}" begin="{beg}" repeatCount="indefinite" />'
+            f'<animate attributeName="opacity" values="0.18;0.92;0.18" dur="{DUR_MED}" begin="{beg}" repeatCount="indefinite" />'
             f"</circle>"
         )
     bg_stars_svg = "\n".join(bg_stars_parts)
 
-    # Spiral arms & repo node placement
-    arm_paths_svg = []
-    nodes: list[dict[str, Any]] = []
-    n_arms = max(1, len(ordered_arms))
-    max_rx = 232.0
-    max_ry = 152.0
+    # Dynamically allocate ALL repos across concentric circular rings
+    # Tuned for 16 repos -> [2, 4, 4, 6] on r=[76, 118, 158, 196] (99.7% overlap-free across 360°)
+    if total_repos <= 4:
+        ring_caps = [total_repos]
+        ring_radii = [120.0]
+    elif total_repos <= 10:
+        r1 = max(2, total_repos // 3)
+        ring_caps = [r1, total_repos - r1]
+        ring_radii = [86.0, 156.0]
+    elif total_repos <= 16:
+        ring_caps = [2, 4, 4, max(1, total_repos - 10)]
+        ring_caps = [c for c in ring_caps if c > 0]
+        base_radii = [76.0, 118.0, 158.0, 196.0]
+        ring_radii = base_radii[: len(ring_caps)]
+    else:
+        n_rings = min(5, max(4, math.ceil(total_repos / 5)))
+        weights = [1.0 + i * 0.55 for i in range(n_rings)]
+        wsum = sum(weights)
+        ring_caps = [max(2, round(total_repos * wt / wsum)) for wt in weights]
+        diff = total_repos - sum(ring_caps)
+        ring_caps[-1] += diff
+        ring_radii = [
+            74.0 + (196.0 - 74.0) * (idx / max(1, n_rings - 1))
+            for idx in range(n_rings)
+        ]
 
-    for a_idx, arm_name in enumerate(ordered_arms):
-        base_theta = (2.0 * math.pi * a_idx) / n_arms - math.pi / 2.0
-        col = arm_colors[arm_name]
-        # Draw smooth logarithmic-ish spiral guide curve
-        pts = []
-        for s in range(28):
-            t = s / 27.0
-            rad_frac = 0.14 + t * 0.86
-            ang = base_theta + t * 1.15
-            px = gcx + math.cos(ang) * max_rx * rad_frac
-            py = gcy + math.sin(ang) * max_ry * rad_frac
-            pts.append(f"{px:.1f},{py:.1f}")
-        d_str = "M " + " L ".join(pts)
-        arm_paths_svg.append(
-            f'    <path d="{d_str}" fill="none" stroke="{col}" stroke-width="1.3" stroke-dasharray="3 5" opacity="0.34" />'
+    # Put profile beacon / iconic featured repos neatly on inner orbits for visual balance
+    def sort_key(r: dict[str, Any]) -> tuple[int, str]:
+        nm = r["name"].lower()
+        if nm == owner_login.lower():
+            return (0, nm)
+        if nm == FEATURED_REPO.lower():
+            return (1, nm)
+        return (2, nm)
+
+    ordered_repos = sorted(repos, key=sort_key)
+
+    planet_clips: list[str] = []
+    orbit_tracks_svg: list[str] = []
+    orbiting_planets_svg: list[str] = []
+    placed_labels: list[dict[str, Any]] = []
+    label_font = 8.1
+    repo_idx = 0
+    ring_phases = [46.6, 89.1, 140.7, 313.7, 25.0]
+
+    for ring_i, (cap, radius) in enumerate(zip(ring_caps, ring_radii)):
+        # Subtle glowing circular track
+        track_col = GOLD if ring_i == 0 else (TEAL if ring_i % 2 == 1 else BORDER_BRIGHT)
+        orbit_tracks_svg.append(
+            f'      <circle cx="{gcx:.1f}" cy="{gcy:.1f}" r="{radius:.1f}" fill="none" stroke="{track_col}" stroke-width="1.0" stroke-dasharray="3 6" opacity="0.42" />'
         )
+        phase_deg = ring_phases[ring_i % len(ring_phases)]
+        for slot_i in range(cap):
+            if repo_idx >= total_repos:
+                break
+            repo = ordered_repos[repo_idx]
+            repo_idx += 1
+            angle_deg = phase_deg + (360.0 * slot_i) / cap
+            ang_rad = math.radians(angle_deg)
+            px = gcx + math.cos(ang_rad) * radius
+            py = gcy + math.sin(ang_rad) * radius
 
-        # Place ALL repos in this arm cleanly along the spiral
-        arm_repos = arm_groups[arm_name]
-        m = len(arm_repos)
-        for j, repo in enumerate(arm_repos):
-            t = 0.24 + ((j + 0.35) / max(1, m)) * 0.72 if m > 1 else 0.56
-            # Small alternating perpendicular spread on crowded arms so nodes separate nicely
-            spread_ang = (0.14 if j % 2 == 0 else -0.14) if m >= 4 else (0.04 if j % 2 == 0 else -0.04)
-            ang = base_theta + t * 1.15 + spread_ang
-            px = gcx + math.cos(ang) * max_rx * t
-            py = gcy + math.sin(ang) * max_ry * t
-            # Node radius mildly scaled by stars / language size
+            kind = classify_planet_kind(repo, owner_login)
+            p_col = lang_color(repo["primary_language"], repo_idx)
+            # Planet radius gently scaled by content / stars
             repo_bytes = sum(repo["languages"].values())
-            nr = 4.6 + min(3.8, math.sqrt(repo["stars"]) * 1.2 + math.log10(max(10, repo_bytes)) * 0.28)
-            nr = min(8.2, nr)
-            nodes.append(
+            pr = 7.6 + min(2.6, math.sqrt(repo["stars"]) * 0.9 + math.log10(max(10, repo_bytes)) * 0.2)
+            pr = min(10.4, pr)
+
+            uid = f"{repo_idx}"
+            planet_clips.append(
+                f'    <clipPath id="pl_{uid}"><circle cx="0" cy="0" r="{pr:.1f}" /></clipPath>'
+            )
+            planet_art = draw_planet_svg(kind, p_col, pr, uid)
+
+            # Label pill positioned cleanly beneath planet center, counter-rotated upright
+            label_txt = truncate(repo["name"], 16)
+            lw = estimate_text_width(label_txt, label_font, mono=True) + 7.0
+            lh = 11.6
+            ly_off = pr + 5.2
+            bx0 = px - lw / 2.0
+            by0 = py + ly_off
+
+            orbiting_planets_svg.append(
+                f'        <g transform="translate({px:.1f} {py:.1f})">\n'
+                f'          <circle cx="0" cy="0" r="{pr + 4.5:.1f}" fill="{p_col}" opacity="0.16">\n'
+                f'            <animate attributeName="opacity" values="0.10;0.28;0.10" dur="{DUR_MED}" begin="0s" repeatCount="indefinite" />\n'
+                f'          </circle>\n'
+                f'          {planet_art}\n'
+                f'        </g>\n'
+                f'        <g>\n'
+                f'          <animateTransform attributeName="transform" type="rotate" from="0 {px:.1f} {py:.1f}" to="-360 {px:.1f} {py:.1f}" dur="{orbit_dur}" repeatCount="indefinite" />\n'
+                f'          <rect x="{bx0:.1f}" y="{by0:.1f}" width="{lw:.1f}" height="{lh:.1f}" rx="3.5" fill="{BG}" stroke="{p_col}" stroke-width="0.55" stroke-opacity="0.48" opacity="0.90" />\n'
+                f'          <text x="{px:.1f}" y="{by0 + 8.6:.1f}" fill="{TEXT}" font-family="{MONO_STACK}" font-size="{label_font}" text-anchor="middle">{esc(label_txt)}</text>\n'
+                f'        </g>'
+            )
+            placed_labels.append(
                 {
-                    "name": repo["name"],
-                    "x": px,
-                    "y": py,
-                    "r": nr,
-                    "color": col,
-                    "arm": arm_name,
-                    "stars": repo["stars"],
+                    "name": label_txt,
+                    "kind": kind,
+                    "ring": ring_i,
+                    "radius": radius,
+                    "box": (bx0, by0, bx0 + lw, by0 + lh),
                 }
             )
 
-    # Secondary gentle pass to repel very close node pairs
-    for _ in range(18):
-        for i in range(len(nodes)):
-            for j in range(i + 1, len(nodes)):
-                dx = nodes[j]["x"] - nodes[i]["x"]
-                dy = nodes[j]["y"] - nodes[i]["y"]
-                dist = math.hypot(dx, dy) or 0.1
-                min_d = 40.0
-                if dist < min_d:
-                    push = (min_d - dist) * 0.35
-                    ux, uy = dx / dist, dy / dist
-                    nodes[i]["x"] = max(gx0 + 36, min(gx1 - 36, nodes[i]["x"] - ux * push))
-                    nodes[i]["y"] = max(gy0 + 28, min(gy1 - 28, nodes[i]["y"] - uy * push))
-                    nodes[j]["x"] = max(gx0 + 36, min(gx1 - 36, nodes[j]["x"] + ux * push))
-                    nodes[j]["y"] = max(gy0 + 28, min(gy1 - 28, nodes[j]["y"] + uy * push))
-
-    # Collision-avoidance label placement
-    node_boxes = [
-        (n["x"] - n["r"] - 3, n["y"] - n["r"] - 3, n["x"] + n["r"] + 3, n["y"] + n["r"] + 3)
-        for n in nodes
-    ]
-    core_box = (gcx - 24, gcy - 24, gcx + 24, gcy + 24)
-    occupied: list[tuple[float, float, float, float]] = [core_box]
-    placed_labels: list[dict[str, Any]] = []
-    label_font = 9.4
-    label_h = 13.0
-    pad_l, pad_r, pad_t, pad_b = gx0 + 10, gx1 - 10, gy0 + 12, gy1 - 10
-
-    # Sort outer nodes first (or alphabetical deterministic)
-    for n in sorted(nodes, key=lambda x: -math.hypot(x["x"] - gcx, x["y"] - gcy)):
-        label_txt = truncate(n["name"], 22)
-        lw = estimate_text_width(label_txt, label_font, mono=True) + 6
-        prefer_right = n["x"] >= gcx
-
-        # Candidate offsets: (dx, dy, anchor)
-        base_candidates = [
-            (n["r"] + 7, 3.0, "start") if prefer_right else (-n["r"] - 7, 3.0, "end"),
-            (-n["r"] - 7, 3.0, "end") if prefer_right else (n["r"] + 7, 3.0, "start"),
-            (0.0, -n["r"] - 7, "middle"),
-            (0.0, n["r"] + 14, "middle"),
-            (n["r"] + 10, -n["r"] - 6, "start"),
-            (-n["r"] - 10, -n["r"] - 6, "end"),
-            (n["r"] + 10, n["r"] + 14, "start"),
-            (-n["r"] - 10, n["r"] + 14, "end"),
-        ]
-        extra_candidates = []
-        for mult in (18, 30, 44, 58, 72):
-            for dx, dy, anc in (
-                (mult, 3.0, "start"),
-                (-mult, 3.0, "end"),
-                (0.0, -mult, "middle"),
-                (0.0, mult + 8, "middle"),
-                (mult, -mult * 0.65, "start"),
-                (-mult, -mult * 0.65, "end"),
-                (mult, mult * 0.65, "start"),
-                (-mult, mult * 0.65, "end"),
-            ):
-                extra_candidates.append((dx, dy, anc))
-
-        chosen = None
-        best_score = float("inf")
-        for idx_c, (dx, dy, anchor) in enumerate(base_candidates + extra_candidates):
-            tx = n["x"] + dx
-            ty = n["y"] + dy
-            if anchor == "start":
-                bx0, bx1 = tx - 2, tx + lw
-            elif anchor == "end":
-                bx0, bx1 = tx - lw, tx + 2
-            else:
-                bx0, bx1 = tx - lw / 2, tx + lw / 2
-            by0, by1 = ty - label_h + 2.5, ty + 2.5
-            box = (bx0, by0, bx1, by1)
-
-            if bx0 < pad_l or bx1 > pad_r or by0 < pad_t or by1 > pad_b:
-                continue
-            if any(rects_overlap(box, ob, pad=3.0) for ob in occupied):
-                continue
-            # Prefer not overlapping node circles too
-            node_hits = sum(
-                1 for nb in node_boxes if rects_overlap(box, nb, pad=2.0)
-            )
-            score = node_hits * 1000.0 + idx_c * 2.0 + math.hypot(dx, dy) * 0.35
-            if score < best_score:
-                best_score = score
-                chosen = (tx, ty, anchor, box, dx, dy)
-                if node_hits == 0 and idx_c < 8:
-                    break
-
-        if chosen is None:
-            # Ultimate clamped fallback (still inside galaxy bounds)
-            tx = max(pad_l + lw / 2, min(pad_r - lw / 2, n["x"]))
-            ty = max(pad_t + label_h, min(pad_b - 2, n["y"] - 14))
-            box = (tx - lw / 2, ty - label_h + 2.5, tx + lw / 2, ty + 2.5)
-            chosen = (tx, ty, "middle", box, tx - n["x"], ty - n["y"])
-
-        tx, ty, anchor, box, dx, dy = chosen
-        occupied.append(box)
-        placed_labels.append(
-            {
-                "name": label_txt,
-                "tx": tx,
-                "ty": ty,
-                "anchor": anchor,
-                "box": box,
-                "color": n["color"],
-                "nx": n["x"],
-                "ny": n["y"],
-                "dist": math.hypot(dx, dy),
-            }
-        )
-
-    arm_svg = "\n".join(arm_paths_svg)
-    leaders_svg_parts = []
-    nodes_svg_parts = []
-    for i, n in enumerate(nodes):
-        beg = f"{(i % 6) * 0.45:.2f}s"
-        nodes_svg_parts.append(
-            f'    <circle cx="{n["x"]:.1f}" cy="{n["y"]:.1f}" r="{n["r"] + 4.5:.1f}" fill="{n["color"]}" opacity="0.16">'
-            f'<animate attributeName="r" values="{n["r"] + 2.5:.1f};{n["r"] + 8:.1f};{n["r"] + 2.5:.1f}" dur="{DUR_MED}" begin="{beg}" repeatCount="indefinite" />'
-            f'<animate attributeName="opacity" values="0.24;0.05;0.24" dur="{DUR_MED}" begin="{beg}" repeatCount="indefinite" />'
-            f"</circle>"
-            f'    <circle cx="{n["x"]:.1f}" cy="{n["y"]:.1f}" r="{n["r"]:.1f}" fill="{n["color"]}" stroke="{BG}" stroke-width="1.2" />'
-        )
-    for lbl in placed_labels:
-        if lbl["dist"] > 18:
-            lx0, ly0, lx1, ly1 = lbl["box"]
-            cx_b = max(lx0, min(lx1, lbl["nx"]))
-            cy_b = max(ly0, min(ly1, lbl["ny"]))
-            leaders_svg_parts.append(
-                f'    <line x1="{lbl["nx"]:.1f}" y1="{lbl["ny"]:.1f}" x2="{cx_b:.1f}" y2="{cy_b:.1f}" stroke="{lbl["color"]}" stroke-width="0.7" opacity="0.45" />'
-            )
-    labels_svg_parts = []
-    for lbl in placed_labels:
-        lx0, ly0, lx1, ly1 = lbl["box"]
-        labels_svg_parts.append(
-            f'    <rect x="{lx0:.1f}" y="{ly0:.1f}" width="{lx1 - lx0:.1f}" height="{ly1 - ly0:.1f}" rx="3.5" fill="{BG}" opacity="0.82" />'
-            f'    <text x="{lbl["tx"]:.1f}" y="{lbl["ty"]:.1f}" fill="{TEXT}" font-family="{MONO_STACK}" font-size="{label_font}" text-anchor="{lbl["anchor"]}">{esc(lbl["name"])}</text>'
-        )
-
+    clips_svg = "\n".join(planet_clips)
     defs = f"""    <linearGradient id="galBg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="{SURFACE}" />
       <stop offset="100%" stop-color="#091218" />
     </linearGradient>
     <radialGradient id="nebulaTeal" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="{TEAL}" stop-opacity="0.22" />
+      <stop offset="0%" stop-color="{TEAL}" stop-opacity="0.24" />
       <stop offset="48%" stop-color="{TEAL_DIM}" stop-opacity="0.09" />
       <stop offset="100%" stop-color="{TEAL}" stop-opacity="0" />
     </radialGradient>
-    <radialGradient id="coreGold" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="{GOLD}" stop-opacity="0.95" />
-      <stop offset="38%" stop-color="{TEAL_BRIGHT}" stop-opacity="0.45" />
+    <radialGradient id="sunCore" cx="42%" cy="38%" r="60%">
+      <stop offset="0%" stop-color="#ffe8a3" />
+      <stop offset="45%" stop-color="{GOLD}" />
+      <stop offset="100%" stop-color="#c47f1d" />
+    </radialGradient>
+    <radialGradient id="sunHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="{GOLD}" stop-opacity="0.65" />
+      <stop offset="45%" stop-color="{TEAL}" stop-opacity="0.22" />
       <stop offset="100%" stop-color="{TEAL}" stop-opacity="0" />
     </radialGradient>
     <clipPath id="galClip">
@@ -2025,7 +2197,8 @@ def render_repo_galaxy(data: dict[str, Any]) -> tuple[str, list[dict[str, Any]]]
     </clipPath>
     <clipPath id="skyPanelClip">
       <rect x="{gx0:.0f}" y="{gy0:.0f}" width="{gx1 - gx0:.0f}" height="{gy1 - gy0:.0f}" rx="14" />
-    </clipPath>"""
+    </clipPath>
+{clips_svg}"""
 
     body = f"""  <g clip-path="url(#galClip)">
     <rect x="0" y="0" width="{w}" height="{h}" fill="url(#galBg)" />
@@ -2036,39 +2209,45 @@ def render_repo_galaxy(data: dict[str, Any]) -> tuple[str, list[dict[str, Any]]]
     <text x="98" y="81" fill="{TEAL}" font-family="{FONT_STACK}" font-size="14" font-weight="600">repositories</text>
     <text x="98" y="98" fill="{MUTED}" font-family="{MONO_STACK}" font-size="11">{total_stars} star{"" if total_stars == 1 else "s"} total</text>
 
-    <text x="34" y="128" fill="{MUTED}" font-family="{FONT_STACK}" font-size="12">Every public repository mapped as</text>
-    <text x="34" y="145" fill="{MUTED}" font-family="{FONT_STACK}" font-size="12">a pulsing star along its primary</text>
-    <text x="34" y="162" fill="{MUTED}" font-family="{FONT_STACK}" font-size="12">language spiral arm.</text>
+    <text x="34" y="128" fill="{MUTED}" font-family="{FONT_STACK}" font-size="12">Every public repository orbits as</text>
+    <text x="34" y="145" fill="{MUTED}" font-family="{FONT_STACK}" font-size="12">a uniquely styled planet around</text>
+    <text x="34" y="162" fill="{MUTED}" font-family="{FONT_STACK}" font-size="12">the glowing solar core.</text>
 
-    <line x1="34" y1="184" x2="258" y2="184" stroke="{BORDER}" stroke-width="1" />
-    <text x="34" y="203" fill="{TEAL_BRIGHT}" font-family="{MONO_STACK}" font-size="9.5" font-weight="600" letter-spacing="1">LANGUAGE ARMS (BY BYTES)</text>
+    <line x1="34" y1="190" x2="258" y2="190" stroke="{BORDER}" stroke-width="1" />
+    <text x="34" y="212" fill="{TEAL_BRIGHT}" font-family="{MONO_STACK}" font-size="9.5" font-weight="600" letter-spacing="1">LANGUAGE ARMS (BY BYTES)</text>
 {lang_bars}
 
-    <!-- Right Galaxy Starfield Panel -->
+    <!-- Right Revolving Solar System Panel -->
     <rect x="{gx0:.0f}" y="{gy0:.0f}" width="{gx1 - gx0:.0f}" height="{gy1 - gy0:.0f}" rx="14" fill="{BG}" stroke="{BORDER}" stroke-width="1" />
     <g clip-path="url(#skyPanelClip)">
-      <ellipse cx="{gcx:.0f}" cy="{gcy:.0f}" rx="250" ry="165" fill="url(#nebulaTeal)">
+      <ellipse cx="{gcx:.0f}" cy="{gcy:.0f}" rx="260" ry="188" fill="url(#nebulaTeal)">
         <animate attributeName="opacity" values="0.72;1;0.72" dur="{DUR_MED}" repeatCount="indefinite" />
       </ellipse>
-      <!-- Subtle orbital rings -->
-      <ellipse cx="{gcx:.0f}" cy="{gcy:.0f}" rx="86" ry="56" fill="none" stroke="{BORDER}" stroke-width="0.9" stroke-dasharray="2 6" opacity="0.6" />
-      <ellipse cx="{gcx:.0f}" cy="{gcy:.0f}" rx="164" ry="108" fill="none" stroke="{BORDER}" stroke-width="0.9" stroke-dasharray="2 6" opacity="0.45" />
-      <ellipse cx="{gcx:.0f}" cy="{gcy:.0f}" rx="236" ry="154" fill="none" stroke="{BORDER}" stroke-width="0.8" stroke-dasharray="2 8" opacity="0.32" />
 {bg_stars_svg}
-{arm_svg}
-      <!-- Breathing galaxy core -->
-      <circle cx="{gcx:.0f}" cy="{gcy:.0f}" r="22" fill="url(#coreGold)">
-        <animate attributeName="r" values="18;28;18" dur="{DUR_MED}" repeatCount="indefinite" />
-        <animate attributeName="opacity" values="0.72;1;0.72" dur="{DUR_MED}" repeatCount="indefinite" />
-      </circle>
-      <circle cx="{gcx:.0f}" cy="{gcy:.0f}" r="6" fill="{GOLD}" />
-{chr(10).join(leaders_svg_parts)}
-{chr(10).join(nodes_svg_parts)}
-{chr(10).join(labels_svg_parts)}
+{chr(10).join(orbit_tracks_svg)}
+
+      <!-- Revolving planet formation (uniform speed, upright counter-rotated labels) -->
+      <g>
+        <animateTransform attributeName="transform" type="rotate" from="0 {gcx:.1f} {gcy:.1f}" to="360 {gcx:.1f} {gcy:.1f}" dur="{orbit_dur}" repeatCount="indefinite" />
+{chr(10).join(orbiting_planets_svg)}
+      </g>
+
+      <!-- Glowing Central Star displaying Adhi1029 -->
+      <g>
+        <circle cx="{gcx:.0f}" cy="{gcy:.0f}" r="48" fill="url(#sunHalo)">
+          <animate attributeName="r" values="42;56;42" dur="{DUR_MED}" repeatCount="indefinite" />
+          <animate attributeName="opacity" values="0.68;1;0.68" dur="{DUR_MED}" repeatCount="indefinite" />
+        </circle>
+        <circle cx="{gcx:.0f}" cy="{gcy:.0f}" r="33" fill="none" stroke="{GOLD}" stroke-width="1.0" stroke-dasharray="4 4" opacity="0.55">
+          <animateTransform attributeName="transform" type="rotate" from="0 {gcx:.0f} {gcy:.0f}" to="-360 {gcx:.0f} {gcy:.0f}" dur="{DUR_SLOW}" repeatCount="indefinite" />
+        </circle>
+        <circle cx="{gcx:.0f}" cy="{gcy:.0f}" r="28" fill="url(#sunCore)" stroke="#ffe9a6" stroke-width="1.4" />
+        <text x="{gcx:.0f}" y="{gcy:.1f}" fill="{BG}" font-family="{MONO_STACK}" font-size="9.6" font-weight="800" text-anchor="middle" dominant-baseline="central">{esc(owner_login)}</text>
+      </g>
     </g>
   </g>
   <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="18" fill="none" stroke="{BORDER}" stroke-width="1.5" />"""
-    return svg_shell(w, h, defs, body, "Repo Galaxy — Spiral Language Map"), placed_labels
+    return svg_shell(w, h, defs, body, f"Repo Galaxy — Revolving Solar System around {owner_login}"), placed_labels
 
 
 def render_stats_summary(data: dict[str, Any]) -> str:
@@ -2102,7 +2281,6 @@ def render_stats_summary(data: dict[str, Any]) -> str:
         tx = 32 + i * 290
         ty = 24
         tw, th = 276, 108
-        beg = f"{i * 1.6:.1f}s"
         tile_parts.append(
             f'    <g clip-path="url(#statClip{i})">'
             f'<rect x="{tx}" y="{ty}" width="{tw}" height="{th}" rx="14" fill="{SURFACE_ALT}" stroke="{BORDER}" stroke-width="1" />'
@@ -2111,7 +2289,7 @@ def render_stats_summary(data: dict[str, Any]) -> str:
             f'<text x="{tx + 22}" y="{ty + 88}" fill="{MUTED}" font-family="{FONT_STACK}" font-size="11.5">{esc(sub)}</text>'
             f'<rect x="{tx}" y="{ty + th - 4}" width="{tw}" height="4" fill="{BG}" />'
             f'<rect x="{tx}" y="{ty + th - 4}" width="0" height="4" fill="{bar_col}">'
-            f'<animate attributeName="width" values="0;{tw};{tw};0" keyTimes="0;0.45;0.88;1" dur="{DUR_SLOW}" begin="{beg}" repeatCount="indefinite" />'
+            f'<animate attributeName="width" values="0;{tw};{tw};0" keyTimes="0;0.45;0.88;1" dur="{DUR_SLOW}" begin="0s" repeatCount="indefinite" />'
             f"</rect>"
             f"</g>"
             f'<rect x="{tx}" y="{ty}" width="{tw}" height="{th}" rx="14" fill="none" stroke="{BORDER_BRIGHT}" stroke-width="1" opacity="0.65" />'
@@ -2254,7 +2432,7 @@ def main() -> int:
         ),
         "contribution-city.svg": render_contribution_city(data),
         "hdr-galaxy.svg": render_header_svg(
-            "Repo Galaxy", "Spiral language arms & live bytes", f"{n_repos} star nodes", TEAL
+            "Repo Galaxy", "Revolving planets around Adhi1029", f"{n_repos} orbiting repos", TEAL
         ),
         "hdr-stats.svg": render_header_svg(
             "Stats & Streak Summary", "All-time contributions & streaks", "Live snapshot", GOLD

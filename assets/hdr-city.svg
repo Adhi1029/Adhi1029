@@ -26,7 +26,7 @@
     <text x="58" y="29" fill="#edf6f7" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" dominant-baseline="central">The City I Built This Year</text>
     <text x="298.5" y="30" fill="#8ba3ad" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="12" dominant-baseline="central">Rolling 365-day isometric skyline</text>
     <rect x="745" y="17" width="151" height="28" rx="14" fill="#0b1117" stroke="#2d4f59" stroke-width="1" />
-    <text x="820.5" y="31" fill="#f0b849" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" text-anchor="middle" dominant-baseline="central">1,490 contributions</text>
+    <text x="820.5" y="31" fill="#f0b849" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" text-anchor="middle" dominant-baseline="central">1,494 contributions</text>
     <rect x="-260" y="59.5" width="260" height="2.5" fill="url(#hdrShimmer)">
       <animate attributeName="x" from="-260" to="920" dur="4.8s" repeatCount="indefinite" />
     </rect>

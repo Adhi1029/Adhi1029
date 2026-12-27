@@ -201,16 +201,16 @@
     <line x1="744.5" y1="63.2" x2="743.0" y2="60.6" stroke="#8ba3ad" stroke-width="1.2" stroke-linecap="round" />
       <text x="760" y="110" fill="#4d6770" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.5" letter-spacing="1" text-anchor="middle">IST</text>
       <!-- Hour hand -->
-      <line x1="760" y1="90" x2="760" y2="72" stroke="#edf6f7" stroke-width="2.8" stroke-linecap="round" transform="rotate(270.96 760 90)">
-        <animateTransform attributeName="transform" type="rotate" from="270.96 760 90" to="630.96 760 90" dur="43200s" repeatCount="indefinite" />
+      <line x1="760" y1="90" x2="760" y2="72" stroke="#edf6f7" stroke-width="2.8" stroke-linecap="round" transform="rotate(46.60 760 90)">
+        <animateTransform attributeName="transform" type="rotate" from="46.60 760 90" to="406.60 760 90" dur="43200s" repeatCount="indefinite" />
       </line>
       <!-- Minute hand -->
-      <line x1="760" y1="90" x2="760" y2="64" stroke="#9ff4e9" stroke-width="2" stroke-linecap="round" transform="rotate(11.51 760 90)">
-        <animateTransform attributeName="transform" type="rotate" from="11.51 760 90" to="371.51 760 90" dur="3600s" repeatCount="indefinite" />
+      <line x1="760" y1="90" x2="760" y2="64" stroke="#9ff4e9" stroke-width="2" stroke-linecap="round" transform="rotate(199.16 760 90)">
+        <animateTransform attributeName="transform" type="rotate" from="199.16 760 90" to="559.16 760 90" dur="3600s" repeatCount="indefinite" />
       </line>
       <!-- Second hand -->
-      <line x1="760" y1="96" x2="760" y2="60" stroke="#f0b849" stroke-width="1.2" stroke-linecap="round" transform="rotate(330.64 760 90)">
-        <animateTransform attributeName="transform" type="rotate" from="330.64 760 90" to="690.64 760 90" dur="60s" repeatCount="indefinite" />
+      <line x1="760" y1="96" x2="760" y2="60" stroke="#f0b849" stroke-width="1.2" stroke-linecap="round" transform="rotate(69.68 760 90)">
+        <animateTransform attributeName="transform" type="rotate" from="69.68 760 90" to="429.68 760 90" dur="60s" repeatCount="indefinite" />
       </line>
       <circle cx="760" cy="90" r="3" fill="#f0b849" />
     </g>
@@ -419,7 +419,7 @@
       <circle cx="33" cy="27" r="3" fill="#3dd6c6">
         <animate attributeName="opacity" values="0.35;1;0.35" dur="1.6s" repeatCount="indefinite" />
       </circle>
-      <text x="42" y="27.5" fill="#8ba3ad" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" dominant-baseline="central">LIVE · 21:01 IST</text>
+      <text x="42" y="27.5" fill="#8ba3ad" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" dominant-baseline="central">LIVE · 01:33 IST</text>
     </g>
   </g>
   <rect x="0.75" y="0.75" width="918.5" height="378.5" rx="18" fill="none" stroke="#1e333a" stroke-width="1.5" />

@@ -88,7 +88,7 @@
 
 <details>
   <summary><b>Leetcode-Problems</b> · <code>Java</code></summary>
-  <p>A collection of LeetCode questions to ace the coding interview!<br /><sub>Last updated: 30 Dec 2026 · <a href="https://github.com/Adhi1029/Leetcode-Problems">Open repository →</a></sub></p>
+  <p>A collection of LeetCode questions to ace the coding interview!<br /><sub>Last updated: 31 Dec 2026 · <a href="https://github.com/Adhi1029/Leetcode-Problems">Open repository →</a></sub></p>
 </details>
 
 <details>
@@ -139,5 +139,5 @@
 
 <!-- 8. Minimal Footer -->
 <p align="center">
-  <sub>Last refreshed 31 Dec 2026, 04:11 AM IST</sub>
+  <sub>Last refreshed 31 Dec 2026, 08:36 AM IST</sub>
 </p>

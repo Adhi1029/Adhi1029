@@ -139,5 +139,5 @@
 
 <!-- 8. Minimal Footer -->
 <p align="center">
-  <sub>Last refreshed 01 Jan 2027, 07:28 PM IST</sub>
+  <sub>Last refreshed 02 Jan 2027, 02:44 AM IST</sub>
 </p>
